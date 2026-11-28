@@ -189,44 +189,16 @@
                 <!-- Фільтр 3: Категорія -->
                 <div class="pt-2 border-t border-border">
                     <h3 class="text-h3 font-bold uppercase tracking-wider text-text-muted mb-3">Категорія</h3>
-                    <div class="space-y-2 text-sm">
-                        <label class="flex items-center gap-2 cursor-pointer hover:text-accent-text transition">
-                            <input type="checkbox" name="cat" value="cases"> Чохли (iPhone / Samsung)
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer hover:text-accent-text transition">
-                            <input type="checkbox" name="cat" value="chargers"> Зарядні пристрої та кабелі
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer hover:text-accent-text transition">
-                            <input type="checkbox" name="cat" value="audio"> Навушники та аудіо
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer hover:text-accent-text transition">
-                            <input type="checkbox" name="cat" value="wearable"> Смарт-годинники
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer hover:text-accent-text transition">
-                            <input type="checkbox" name="cat" value="smartphone"> Смартфони
-                        </label>
+                    <div class="space-y-2 text-sm" id="filter-cat-list">
+                        <!-- Категорії генеруються з БД -->
                     </div>
                 </div>
 
                 <!-- Фільтр 4: Бренд -->
                 <div class="pt-2 border-t border-border">
                     <h3 class="text-h3 font-bold uppercase tracking-wider text-text-muted mb-3">Бренд</h3>
-                    <div class="space-y-2 text-sm">
-                        <label class="flex items-center gap-2 cursor-pointer hover:text-accent-text transition">
-                            <input type="checkbox" name="brand" value="Apple"> Apple
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer hover:text-accent-text transition">
-                            <input type="checkbox" name="brand" value="Samsung"> Samsung
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer hover:text-accent-text transition">
-                            <input type="checkbox" name="brand" value="Baseus"> Baseus
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer hover:text-accent-text transition">
-                            <input type="checkbox" name="brand" value="Anker"> Anker
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer hover:text-accent-text transition">
-                            <input type="checkbox" name="brand" value="Xiaomi"> Xiaomi
-                        </label>
+                    <div class="space-y-2 text-sm" id="filter-brand-list">
+                        <!-- Бренди генеруються з БД -->
                     </div>
                 </div>
             </aside>
@@ -251,136 +223,11 @@
                 </div>
 
                 <!-- Каталог товарів (Сітка карток однакового розміру з динамікою підйому) -->
-                <div id="products-catalog-list" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                    <!-- Товар 1 -->
-                    <article class="card-lift product-item p-5 sm:p-6 rounded-2xl border border-border bg-surface flex flex-col justify-between min-h-[400px]"
-                        data-category="cases" data-brand="Apple" data-price="890" data-stock="1" data-pop="10" data-name="Чохол Silicone Case iPhone 14 Pro">
-                        <div>
-                            <div class="relative aspect-square rounded-xl bg-surface-raised flex items-center justify-center text-5xl text-accent-text mb-3 overflow-hidden">
-                                <i class="bi bi-phone-flip" aria-hidden="true"></i>
-                                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-accent text-white text-sm font-bold uppercase">Хіт</span>
-                            </div>
-                            <span class="text-sm font-semibold text-text-muted">Apple</span>
-                            <h3 class="text-h3 font-semibold text-text mt-1 mb-1.5 leading-snug">Чохол Silicone Case iPhone 14 Pro</h3>
-                            <p class="text-sm text-success font-medium mb-2">● В наявності</p>
-                        </div>
-                        <div class="pt-3 border-t border-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <span class="text-xl font-bold text-accent-text">890 ₴</span>
-                                <span class="text-sm text-text-muted line-through">1 050 ₴</span>
-                            </div>
-                            <button type="button" class="btn-add-to-cart button button--primary w-full text-sm py-2" data-id="1" data-name="Чохол Silicone Case iPhone 14 Pro" data-price="890">
-                                <i class="bi bi-cart-plus" aria-hidden="true"></i> В кошик
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Товар 2 -->
-                    <article class="card-lift product-item p-5 sm:p-6 rounded-2xl border border-border bg-surface flex flex-col justify-between min-h-[400px]"
-                        data-category="chargers" data-brand="Baseus" data-price="1450" data-stock="1" data-pop="9" data-name="Зарядний пристрій GaN 65W Baseus">
-                        <div>
-                            <div class="relative aspect-square rounded-xl bg-surface-raised flex items-center justify-center text-5xl text-accent-text mb-3 overflow-hidden">
-                                <i class="bi bi-lightning-charge" aria-hidden="true"></i>
-                                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-success/20 text-success text-sm font-bold uppercase border border-success/30">Швидка 65W</span>
-                            </div>
-                            <span class="text-sm font-semibold text-text-muted">Baseus</span>
-                            <h3 class="text-h3 font-semibold text-text mt-1 mb-1.5 leading-snug">Зарядний пристрій GaN 65W Baseus (3 порти)</h3>
-                            <p class="text-sm text-success font-medium mb-2">● В наявності</p>
-                        </div>
-                        <div class="pt-3 border-t border-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <span class="text-xl font-bold text-accent-text">1 450 ₴</span>
-                            </div>
-                            <button type="button" class="btn-add-to-cart button button--primary w-full text-sm py-2" data-id="2" data-name="Зарядний пристрій GaN 65W Baseus" data-price="1450">
-                                <i class="bi bi-cart-plus" aria-hidden="true"></i> В кошик
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Товар 3 -->
-                    <article class="card-lift product-item p-5 sm:p-6 rounded-2xl border border-border bg-surface flex flex-col justify-between min-h-[400px]"
-                        data-category="audio" data-brand="Apple" data-price="5890" data-stock="1" data-pop="8" data-name="Бездротові навушники AirPods 3">
-                        <div>
-                            <div class="relative aspect-square rounded-xl bg-surface-raised flex items-center justify-center text-5xl text-accent-text mb-3 overflow-hidden">
-                                <i class="bi bi-headphones" aria-hidden="true"></i>
-                            </div>
-                            <span class="text-sm font-semibold text-text-muted">Apple</span>
-                            <h3 class="text-h3 font-semibold text-text mt-1 mb-1.5 leading-snug">Бездротові навушники AirPods 3 (Lightning)</h3>
-                            <p class="text-sm text-success font-medium mb-2">● В наявності</p>
-                        </div>
-                        <div class="pt-3 border-t border-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <span class="text-xl font-bold text-accent-text">5 890 ₴</span>
-                            </div>
-                            <button type="button" class="btn-add-to-cart button button--primary w-full text-sm py-2" data-id="3" data-name="AirPods 3" data-price="5890">
-                                <i class="bi bi-cart-plus" aria-hidden="true"></i> В кошик
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Товар 4 -->
-                    <article class="card-lift product-item p-5 sm:p-6 rounded-2xl border border-border bg-surface flex flex-col justify-between min-h-[400px]"
-                        data-category="chargers" data-brand="Anker" data-price="620" data-stock="1" data-pop="7" data-name="Кабель Anker PowerLine III Type-C to Lightning">
-                        <div>
-                            <div class="relative aspect-square rounded-xl bg-surface-raised flex items-center justify-center text-5xl text-accent-text mb-3 overflow-hidden">
-                                <i class="bi bi-usb-c" aria-hidden="true"></i>
-                            </div>
-                            <span class="text-sm font-semibold text-text-muted">Anker</span>
-                            <h3 class="text-h3 font-semibold text-text mt-1 mb-1.5 leading-snug">Кабель Anker PowerLine III (1.8m, плетений)</h3>
-                            <p class="text-sm text-success font-medium mb-2">● В наявності</p>
-                        </div>
-                        <div class="pt-3 border-t border-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <span class="text-xl font-bold text-accent-text">620 ₴</span>
-                            </div>
-                            <button type="button" class="btn-add-to-cart button button--primary w-full text-sm py-2" data-id="4" data-name="Кабель Anker PowerLine III" data-price="620">
-                                <i class="bi bi-cart-plus" aria-hidden="true"></i> В кошик
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Товар 5 -->
-                    <article class="card-lift product-item p-5 sm:p-6 rounded-2xl border border-border bg-surface flex flex-col justify-between min-h-[400px]"
-                        data-category="wearable" data-brand="Xiaomi" data-price="1790" data-stock="1" data-pop="6" data-name="Фітнес-браслет Xiaomi Smart Band 8">
-                        <div>
-                            <div class="relative aspect-square rounded-xl bg-surface-raised flex items-center justify-center text-5xl text-accent-text mb-3 overflow-hidden">
-                                <i class="bi bi-smartwatch" aria-hidden="true"></i>
-                            </div>
-                            <span class="text-sm font-semibold text-text-muted">Xiaomi</span>
-                            <h3 class="text-h3 font-semibold text-text mt-1 mb-1.5 leading-snug">Фітнес-браслет Xiaomi Smart Band 8 (Global)</h3>
-                            <p class="text-sm text-success font-medium mb-2">● В наявності</p>
-                        </div>
-                        <div class="pt-3 border-t border-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <span class="text-xl font-bold text-accent-text">1 790 ₴</span>
-                                <span class="text-sm text-text-muted line-through">1 990 ₴</span>
-                            </div>
-                            <button type="button" class="btn-add-to-cart button button--primary w-full text-sm py-2" data-id="5" data-name="Xiaomi Smart Band 8" data-price="1790">
-                                <i class="bi bi-cart-plus" aria-hidden="true"></i> В кошик
-                            </button>
-                        </div>
-                    </article>
-
-                    <!-- Товар 6 -->
-                    <article class="card-lift product-item p-5 sm:p-6 rounded-2xl border border-border bg-surface flex flex-col justify-between min-h-[400px]"
-                        data-category="smartphone" data-brand="Samsung" data-price="11490" data-stock="0" data-pop="5" data-name="Смартфон Samsung Galaxy A54 5G">
-                        <div>
-                            <div class="relative aspect-square rounded-xl bg-surface-raised flex items-center justify-center text-5xl text-accent-text mb-3 overflow-hidden">
-                                <i class="bi bi-phone" aria-hidden="true"></i>
-                            </div>
-                            <span class="text-sm font-semibold text-text-muted">Samsung</span>
-                            <h3 class="text-h3 font-semibold text-text mt-1 mb-1.5 leading-snug">Смартфон Samsung Galaxy A54 5G 8/128GB</h3>
-                            <p class="text-sm text-text-muted font-medium mb-2">○ Очікується постачання</p>
-                        </div>
-                        <div class="pt-3 border-t border-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <span class="text-xl font-bold text-accent-text">11 490 ₴</span>
-                            </div>
-                            <button type="button" class="btn-add-to-cart button button--secondary w-full text-sm py-2" data-id="6" data-name="Samsung Galaxy A54" data-price="11490">
-                                <i class="bi bi-bell" aria-hidden="true"></i> Повідомити
-                            </button>
-                        </div>
-                    </article>
+                <div id="products-catalog-list" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5" aria-live="polite">
+                     <!-- Картки товарів рендерить js/shop.js із таблиці product у Supabase -->
+                    <div class="sm:col-span-2 xl:col-span-3 p-12 text-center rounded-2xl border border-border bg-surface" role="status">
+                        <p class="text-sm text-text-muted m-0">Завантажуємо товари…</p>
+                    </div>
                 </div>
 
                 <!-- Блок "Нічого не знайдено" -->
@@ -402,6 +249,7 @@
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
     <script src="js/layout.js" defer></script>
     <script src="js/common.js" defer></script>
+    <script src="js/catalog-api.js" defer></script>
     <script src="js/shop.js" defer></script>
     <script src="js/cart.js" defer></script>
 </body>

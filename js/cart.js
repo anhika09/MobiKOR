@@ -185,19 +185,45 @@
     });
   }
 
-  document.querySelectorAll('.btn-add-to-cart').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var id = btn.getAttribute('data-id');
-      var name = btn.getAttribute('data-name');
-      var price = parseFloat(btn.getAttribute('data-price')) || 0;
-      var existing = cart.find(function (item) { return String(item.id) === id; });
-      if (existing) existing.quantity += 1;
-      else cart.push({ id: id, name: name, price: price, quantity: 1 });
-      saveCart();
-      updateCartUI();
-      openCart();
-    });
+  // Делегування: кнопки «В кошик» тепер з'являються після завантаження каталогу з БД
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest && event.target.closest('.btn-add-to-cart');
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    var name = btn.getAttribute('data-name');
+    var price = parseFloat(btn.getAttribute('data-price')) || 0;
+    var existing = cart.find(function (item) { return String(item.id) === id; });
+    if (existing) existing.quantity += 1;
+    else cart.push({ id: id, name: name, price: price, quantity: 1 });
+    saveCart();
+    updateCartUI();
+    openCart();
   });
 
+  // Ціни й назви в кошику беремо з БД, а не з localStorage:
+  // так підміна ціни в DevTools не змінює суму, а зняті з продажу товари зникають.
+  // (Остаточно суму перераховуватиме сервер під час оформлення замовлення.)
+  function syncWithCatalog() {
+    if (!cart.length || !window.MobiKORCatalog) return;
+    window.MobiKORCatalog.load()
+      .then(function (products) {
+        var byId = {};
+        products.forEach(function (p) { byId[p.id] = p; });
+        cart = cart.filter(function (item) {
+          var p = byId[String(item.id)];
+          if (!p || !p.inStock) return false;
+          item.price = p.price;
+          item.name = p.name;
+          return true;
+        });
+        saveCart();
+        updateCartUI();
+      })
+      .catch(function (error) {
+        console.warn('Ціни в кошику не вдалося звірити з каталогом.', error);
+      });
+  }
+
   updateCartUI();
+  syncWithCatalog();
 })();

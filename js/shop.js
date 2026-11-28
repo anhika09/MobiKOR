@@ -18,9 +18,14 @@
   var filtersPanel = document.getElementById('catalog-filters');
   var activeFilterCount = document.querySelectorAll('.filter-active-count');
 
+  var catList = document.getElementById('filter-cat-list');
+  var brandList = document.getElementById('filter-brand-list');
+  var catalog = window.MobiKORCatalog;
+
   if (!productList) return;
 
-  var items = Array.from(productList.querySelectorAll('.product-item'));
+  var items = [];
+  var loaded = false; // поки товари не прийшли з БД, фільтри лише оновлюють лічильник
   var desktopFilters = window.matchMedia('(min-width: 1024px)');
 
   function syncFilterPanel() {
@@ -48,6 +53,10 @@
   }
 
   function filterAndSort() {
+    if (!loaded) {
+      updateActiveFilterCount();
+      return;
+    }
     var query = (searchInput ? searchInput.value : '').toLowerCase().trim();
     var minPrice = priceMinInput ? parseFloat(priceMinInput.value) || 0 : 0;
     var maxPrice = priceMaxInput ? parseFloat(priceMaxInput.value) || 999999 : 999999;
@@ -129,9 +138,13 @@
   if (stockOnly) stockOnly.addEventListener('change', filterAndSort);
   if (sortSelect) sortSelect.addEventListener('change', filterAndSort);
 
-  document.querySelectorAll('input[name="cat"], input[name="brand"]').forEach(function (cb) {
-    cb.addEventListener('change', filterAndSort);
-  });
+  // Чекбокси категорій і брендів генеруються з БД, тому слухаємо зміни делегуванням
+  if (filtersPanel) {
+    filtersPanel.addEventListener('change', function (event) {
+      var name = event.target && event.target.name;
+      if (name === 'cat' || name === 'brand') filterAndSort();
+    });
+  }
 
   // Клік на теги швидких категорій
   tagPills.forEach(function (pill) {
@@ -176,7 +189,114 @@
 
   if (btnReset) btnReset.addEventListener('click', resetAll);
   if (btnResetEmpty) btnResetEmpty.addEventListener('click', resetAll);
-  filterAndSort();
+
+  // ---------- 7.1 Завантаження товарів із Supabase ----------
+  function renderCard(p) {
+    var esc = catalog.esc;
+    var media = p.image
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy" class="w-full h-full object-cover">'
+      : '<i class="bi ' + esc(p.icon) + '" aria-hidden="true"></i>';
+    var badgeClass = p.badgeTone === 'success'
+      ? 'bg-success/20 text-success border border-success/30'
+      : 'bg-accent text-white';
+    var badge = p.badge
+      ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md ' + badgeClass + ' text-sm font-bold uppercase">' + esc(p.badge) + '</span>'
+      : '';
+    var stockLine = p.inStock
+      ? '<p class="text-sm text-success font-medium mb-2">● В наявності</p>'
+      : '<p class="text-sm text-text-muted font-medium mb-2">○ Очікується постачання</p>';
+    var oldPrice = p.oldPrice
+      ? '<span class="text-sm text-text-muted line-through">' + esc(catalog.formatPrice(p.oldPrice)) + '</span>'
+      : '';
+    var action = p.inStock
+      ? '<button type="button" class="btn-add-to-cart button button--primary w-full text-sm py-2" data-id="' + esc(p.id) +
+        '" data-name="' + esc(p.name) + '" data-price="' + esc(p.price) + '"><i class="bi bi-cart-plus" aria-hidden="true"></i> В кошик</button>'
+      : '<a href="index.html#contacts" class="button button--secondary w-full text-sm py-2 no-underline"><i class="bi bi-bell" aria-hidden="true"></i> Повідомити про надходження</a>';
+
+    return '<article class="card-lift product-item p-5 sm:p-6 rounded-2xl border border-border bg-surface flex flex-col justify-between min-h-[400px]"' +
+      ' data-category="' + esc(p.category) + '" data-brand="' + esc(p.brand) + '" data-price="' + esc(p.price) + '"' +
+      ' data-stock="' + (p.inStock ? '1' : '0') + '" data-pop="' + esc(p.popularity) + '" data-name="' + esc(p.name) + '">' +
+      '<div>' +
+        '<div class="relative aspect-square rounded-xl bg-surface-raised flex items-center justify-center text-5xl text-accent-text mb-3 overflow-hidden">' + media + badge + '</div>' +
+        '<span class="text-sm font-semibold text-text-muted">' + esc(p.brand) + '</span>' +
+        '<h3 class="text-h3 font-semibold text-text mt-1 mb-1.5 leading-snug">' + esc(p.name) + '</h3>' +
+        stockLine +
+      '</div>' +
+      '<div class="pt-3 border-t border-border/60">' +
+        '<div class="flex items-baseline justify-between mb-3"><span class="text-xl font-bold text-accent-text">' + esc(catalog.formatPrice(p.price)) + '</span>' + oldPrice + '</div>' +
+        action +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderCheckboxes(container, name, options) {
+    if (!container) return;
+    container.innerHTML = options.map(function (o) {
+      return '<label class="flex items-center gap-2 cursor-pointer hover:text-accent-text transition">' +
+        '<input type="checkbox" name="' + name + '" value="' + catalog.esc(o.value) + '"> ' + catalog.esc(o.label) + '</label>';
+    }).join('');
+  }
+
+  function renderFilters(products) {
+    var cats = {};
+    var brands = {};
+    products.forEach(function (p) {
+      if (p.category && !cats[p.category]) cats[p.category] = { value: p.category, label: p.categoryName || p.category, sort: p.categorySort };
+      if (p.brand) brands[p.brand] = { value: p.brand, label: p.brand };
+    });
+    renderCheckboxes(catList, 'cat', Object.keys(cats).map(function (k) { return cats[k]; })
+      .sort(function (a, b) { return a.sort - b.sort || a.label.localeCompare(b.label, 'uk'); }));
+    renderCheckboxes(brandList, 'brand', Object.keys(brands).map(function (k) { return brands[k]; })
+      .sort(function (a, b) { return a.label.localeCompare(b.label, 'uk'); }));
+  }
+
+  function showStatus(text, withRetry) {
+    var box = document.createElement('div');
+    box.className = 'sm:col-span-2 xl:col-span-3 p-12 text-center rounded-2xl border border-border bg-surface';
+    box.setAttribute('role', 'status');
+    var p = document.createElement('p');
+    p.className = 'text-sm text-text-muted m-0';
+    p.textContent = text;
+    box.appendChild(p);
+    if (withRetry) {
+      var retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'button button--secondary text-sm mt-4';
+      retry.textContent = 'Спробувати ще раз';
+      retry.addEventListener('click', loadCatalog);
+      box.appendChild(retry);
+    }
+    productList.replaceChildren(box);
+    if (noProductsEl) noProductsEl.classList.add('hidden');
+  }
+
+  function loadCatalog() {
+    if (!catalog) {
+      showStatus('Не вдалося завантажити каталог. Оновіть сторінку.', false);
+      if (productCountEl) productCountEl.textContent = '0';
+      return;
+    }
+    showStatus('Завантажуємо товари…', false);
+    if (productCountEl) productCountEl.textContent = '…';
+    productList.setAttribute('aria-busy', 'true');
+
+    catalog.load()
+      .then(function (products) {
+        renderFilters(products);
+        productList.innerHTML = products.map(renderCard).join('');
+        items = Array.from(productList.querySelectorAll('.product-item'));
+        loaded = true;
+        filterAndSort();
+      })
+      .catch(function (error) {
+        console.error('Каталог не завантажено.', error);
+        showStatus('Не вдалося завантажити товари. Перевірте з’єднання з інтернетом.', true);
+        if (productCountEl) productCountEl.textContent = '0';
+      })
+      .finally(function () { productList.removeAttribute('aria-busy'); });
+  }
+
+  loadCatalog();
 })();
 
 // ---------- 8. Swiper промо-банерів магазину (з покращеним свайпінгом) ----------

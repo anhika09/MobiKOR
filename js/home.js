@@ -122,4 +122,46 @@
       nextSlideMessage: 'Наступний товар',
     },
   });
+
+  // Підміняємо статичні слайди на топ-6 товарів із БД.
+  // Якщо БД недоступна — лишаються слайди з HTML, карусель працює як раніше.
+  var catalog = window.MobiKORCatalog;
+  var wrapper = productsEl.querySelector('.swiper-wrapper');
+  if (!catalog || !wrapper) return;
+
+  function renderSlide(p) {
+    var esc = catalog.esc;
+    var media = p.image
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy" class="w-full h-full object-cover">'
+      : '<i class="bi ' + esc(p.icon) + '" aria-hidden="true"></i>';
+    var stockLine = p.inStock
+      ? '<p class="text-sm text-success mb-2">● В наявності</p>'
+      : '<p class="text-sm text-text-muted mb-2">○ Очікується постачання</p>';
+    return '<div class="swiper-slide h-auto">' +
+      '<article class="card-lift p-5 sm:p-6 rounded-card bg-surface border border-border flex flex-col justify-between h-full min-h-[380px] w-full">' +
+        '<div>' +
+          '<div class="product-media aspect-[4/3] rounded-control bg-surface-raised flex items-center justify-center text-4xl text-accent-text mb-3.5 overflow-hidden">' + media + '</div>' +
+          '<h3 class="text-h3 font-semibold text-text mb-1">' + esc(p.name) + '</h3>' +
+          stockLine +
+        '</div>' +
+        '<div>' +
+          '<p class="text-lg font-bold text-accent-text mb-3">' + esc(catalog.formatPrice(p.price, 'грн')) + '</p>' +
+          '<a href="shop.html" class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors no-underline flex items-center justify-center">Переглянути товар</a>' +
+        '</div>' +
+      '</article>' +
+    '</div>';
+  }
+
+  catalog.load()
+    .then(function (products) {
+      var top = products.slice(0, 6); // уже відсортовано за популярністю
+      if (!top.length) return;
+      wrapper.innerHTML = top.map(renderSlide).join('');
+      productsSwiper.update();
+      productsSwiper.slideTo(0, 0);
+      if (statusEl) statusEl.textContent = 'Товар 1 із ' + productsSwiper.slides.length;
+    })
+    .catch(function (error) {
+      console.warn('Каталог недоступний, показуємо статичні товари з HTML.', error);
+    });
 })();
