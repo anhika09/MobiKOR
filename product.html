@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Оригінальні гаджети та аксесуари з гарантією до 12 місяців. Доставка Новою Поштою та самовивіз у Калинівці.">
+    <meta name="theme-color" content="#0a1020">
+    <script>
+        try {
+            var savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+        } catch (error) {
+            console.warn('Theme preference could not be read.', error);
+        }
+    </script>
+    <title>Товар — MobiKOR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+ 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+ 
+<body class="bg-page text-text min-h-dvh" data-page="shop">
+    <div id="site-header"></div>
+ 
+    <main class="site-section" id="main">
+        <nav class="text-sm text-text-muted mb-4" aria-label="Хлібні крихти">
+            <ol class="flex flex-wrap items-center gap-1.5 p-0 list-none m-0">
+                <li><a class="hover:text-accent-text transition no-underline" href="index.html">Головна</a></li>
+                <li>/</li>
+                <li><a class="hover:text-accent-text transition no-underline" href="shop.html">Магазин</a></li>
+                <li>/</li>
+                <li class="text-text font-medium" aria-current="page" id="crumb-name">Товар</li>
+            </ol>
+        </nav>
+ 
+        <!-- Стан: завантаження / не знайдено / помилка -->
+        <div id="product-status" class="p-12 text-center rounded-2xl border border-border bg-surface" role="status" aria-live="polite">
+            <p class="text-sm text-text-muted m-0" id="product-status-text">Завантажуємо товар…</p>
+            <div class="mt-4 flex flex-wrap justify-center gap-3" id="product-status-actions" hidden>
+                <a href="shop.html" class="button button--primary text-sm no-underline">До каталогу</a>
+                <button type="button" id="product-retry" class="button button--secondary text-sm" hidden>Спробувати ще раз</button>
+            </div>
+        </div>
+ 
+        <!-- Товар (заповнює js/product.js з таблиці product у Supabase) -->
+        <article id="product-view" class="hidden" aria-labelledby="product-name">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-start mb-10">
+                <!-- Галерея -->
+                <section aria-label="Фото товару" class="min-w-0">
+                    <div class="swiper product-main-swiper rounded-2xl border border-border bg-surface-raised overflow-hidden relative">
+                        <div class="swiper-wrapper" id="product-slides"></div>
+                        <button type="button" class="product-gallery-prev absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-border bg-surface/90 text-text flex items-center justify-center hover:border-accent-text" aria-label="Попереднє фото">
+                            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="product-gallery-next absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full border border-border bg-surface/90 text-text flex items-center justify-center hover:border-accent-text" aria-label="Наступне фото">
+                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                        </button>
+                        <span id="product-badge" class="hidden absolute top-3 left-3 z-10 px-2 py-0.5 rounded-md text-sm font-bold uppercase"></span>
+                    </div>
+                    <div class="swiper product-thumbs-swiper mt-3" id="product-thumbs-wrap">
+                        <div class="swiper-wrapper" id="product-thumbs"></div>
+                    </div>
+                    <p class="text-xs text-text-muted mt-2 mb-0 hidden" id="product-zoom-hint">
+                        <i class="bi bi-zoom-in" aria-hidden="true"></i> Наведіть, щоб збільшити, або натисніть, щоб відкрити на весь екран
+                    </p>
+                </section>
+ 
+                <!-- Інформація та покупка -->
+                <section class="min-w-0 lg:sticky lg:top-24">
+                    <p class="text-sm font-semibold text-text-muted mb-1" id="product-brand"></p>
+                    <h1 class="text-h1 font-bold tracking-tight text-text mb-3 leading-tight" id="product-name"></h1>
+                    <p class="text-sm font-medium mb-5" id="product-stock"></p>
+ 
+                    <div class="p-5 rounded-2xl border border-border bg-surface mb-5">
+                        <div class="flex flex-wrap items-baseline gap-3 mb-4">
+                            <span class="text-3xl font-extrabold text-accent-text" id="product-price"></span>
+                            <span class="text-base text-text-muted line-through" id="product-old-price"></span>
+                        </div>
+                        <div id="product-buy"></div>
+                    </div>
+ 
+                    <ul class="space-y-2.5 text-sm text-text-muted p-0 m-0 list-none">
+                        <li class="flex items-start gap-2.5"><i class="bi bi-shield-check text-success text-base" aria-hidden="true"></i> Офіційна гарантія до 12 місяців</li>
+                        <li class="flex items-start gap-2.5"><i class="bi bi-truck text-accent-text text-base" aria-hidden="true"></i> Доставка Новою Поштою по Україні</li>
+                        <li class="flex items-start gap-2.5"><i class="bi bi-shop text-accent-text text-base" aria-hidden="true"></i> Самовивіз із сервісного центру в Калинівці</li>
+                    </ul>
+                </section>
+            </div>
+ 
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
+                <section class="p-6 rounded-2xl border border-border bg-surface" aria-labelledby="desc-title" id="product-desc-block">
+                    <h2 class="text-h3 font-bold text-text mb-3" id="desc-title">Опис</h2>
+                    <p class="text-base text-text-muted leading-relaxed m-0 whitespace-pre-line" id="product-description"></p>
+                </section>
+                <section class="p-6 rounded-2xl border border-border bg-surface" aria-labelledby="specs-title" id="product-specs-block">
+                    <h2 class="text-h3 font-bold text-text mb-3" id="specs-title">Характеристики</h2>
+                    <dl class="m-0 divide-y divide-border" id="product-specs"></dl>
+                </section>
+            </div>
+        </article>
+    </main>
+ 
+    <div id="site-footer"></div>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/catalog-api.js" defer></script>
+    <script src="js/product.js" defer></script>
+    <script src="js/cart.js" defer></script>
+</body>
+ 
+</html>
+ 

@@ -1,14 +1,14 @@
 // ==========================================================================
 // MobiKOR — Swiper.js Carousels with Enhanced Swipe & Touch (Home Page)
 // ==========================================================================
-
+ 
 // 1. Swiper фото майстерні у розділі "Про нас"
 (function () {
   var aboutEl = document.querySelector('.about-swiper');
   if (!aboutEl || typeof Swiper === 'undefined') return;
-
+ 
   var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
+ 
   new Swiper(aboutEl, {
     loop: true,
     effect: 'slide',
@@ -50,13 +50,13 @@
     },
   });
 })();
-
+ 
 // 2. Swiper популярних товарів у розділі "Магазин" (Головна)
 (function () {
   var productsEl = document.querySelector('.products-swiper');
   var statusEl = document.querySelector('#shop .carousel-status');
   if (!productsEl || typeof Swiper === 'undefined') return;
-
+ 
   var productsSwiper = new Swiper(productsEl, {
     slidesPerView: 1.15,
     spaceBetween: 16,
@@ -101,8 +101,12 @@
         spaceBetween: 20,
       },
       1024: {
-        slidesPerView: 4,
+        slidesPerView: 3,
         spaceBetween: 20,
+      },
+      1280: {
+        slidesPerView: 4,
+        spaceBetween: 24,
       },
     },
     on: {
@@ -122,17 +126,17 @@
       nextSlideMessage: 'Наступний товар',
     },
   });
-
+ 
   // Підміняємо статичні слайди на топ-6 товарів із БД.
   // Якщо БД недоступна — лишаються слайди з HTML, карусель працює як раніше.
   var catalog = window.MobiKORCatalog;
   var wrapper = productsEl.querySelector('.swiper-wrapper');
   if (!catalog || !wrapper) return;
-
+ 
   function renderSlide(p) {
     var esc = catalog.esc;
     var media = p.image
-      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy" class="w-full h-full object-cover">'
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy" class="w-full h-full object-contain p-3 transition-transform duration-300 hover:scale-105">'
       : '<i class="bi ' + esc(p.icon) + '" aria-hidden="true"></i>';
     var stockLine = p.inStock
       ? '<p class="text-sm text-success mb-2">● В наявності</p>'
@@ -140,18 +144,19 @@
     return '<div class="swiper-slide h-auto">' +
       '<article class="card-lift p-5 sm:p-6 rounded-card bg-surface border border-border flex flex-col justify-between h-full min-h-[380px] w-full">' +
         '<div>' +
-          '<div class="product-media aspect-[4/3] rounded-control bg-surface-raised flex items-center justify-center text-4xl text-accent-text mb-3.5 overflow-hidden">' + media + '</div>' +
-          '<h3 class="text-h3 font-semibold text-text mb-1">' + esc(p.name) + '</h3>' +
+          '<a href="' + esc(p.url) + '" class="product-media aspect-square rounded-xl bg-surface-raised flex items-center justify-center text-5xl text-accent-text mb-3.5 overflow-hidden" tabindex="-1" aria-hidden="true">' + media + '</a>' +
+          '<span class="text-sm font-semibold text-text-muted">' + esc(p.brand) + '</span>' +
+          '<h3 class="text-h3 font-semibold text-text mt-1 mb-1 leading-snug"><a href="' + esc(p.url) + '" class="text-text hover:text-accent-text no-underline transition-colors">' + esc(p.name) + '</a></h3>' +
           stockLine +
         '</div>' +
         '<div>' +
           '<p class="text-lg font-bold text-accent-text mb-3">' + esc(catalog.formatPrice(p.price, 'грн')) + '</p>' +
-          '<a href="shop.html" class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors no-underline flex items-center justify-center">Переглянути товар</a>' +
+          '<a href="' + esc(p.url) + '" class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors no-underline flex items-center justify-center">Переглянути товар</a>' +
         '</div>' +
       '</article>' +
     '</div>';
   }
-
+ 
   catalog.load()
     .then(function (products) {
       var top = products.slice(0, 6); // уже відсортовано за популярністю
@@ -165,3 +170,4 @@
       console.warn('Каталог недоступний, показуємо статичні товари з HTML.', error);
     });
 })();
+ 
