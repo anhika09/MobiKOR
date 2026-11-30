@@ -9,7 +9,7 @@
   var badge = document.getElementById('cart-badge');
   var closeTimer = null;
   var previousOverflow = '';
-
+ 
   function readCart() {
     try {
       var stored = localStorage.getItem('mobikor-cart');
@@ -26,9 +26,9 @@
       return [];
     }
   }
-
+ 
   var cart = readCart();
-
+ 
   function saveCart() {
     try {
       localStorage.setItem('mobikor-cart', JSON.stringify(cart));
@@ -36,11 +36,38 @@
       console.warn('Cart data could not be saved.', error);
     }
   }
-
-    // Кнопка «Оформити замовлення» під сумою в кошику (створюється один раз)
+ 
+  // Кнопка «Оформити замовлення» в кошику.
+  // Якщо в розмітці кошика вже є кнопка оформлення (з layout.js) — використовуємо її,
+  // а не додаємо другу. Нову кнопку створюємо лише коли такої немає.
   var checkoutBtn = null;
+  function findExistingCheckout() {
+    var scope = panel || drawer;
+    if (!scope) return null;
+    var candidates = scope.querySelectorAll('a, button');
+    for (var i = 0; i < candidates.length; i++) {
+      if (/оформ/i.test(candidates[i].textContent || '')) return candidates[i];
+    }
+    return null;
+  }
   function ensureCheckoutButton() {
-    if (checkoutBtn || !totalEl || !totalEl.parentElement) return;
+    if (checkoutBtn) return;
+    var existing = findExistingCheckout();
+    if (existing) {
+      // Копія без старих обробників (стара кнопка могла показувати alert або нічого не робити)
+      var fresh = existing.cloneNode(true);
+      existing.replaceWith(fresh);
+      fresh.id = 'cart-checkout-btn';
+      if (fresh.tagName === 'A') {
+        fresh.setAttribute('href', 'checkout.html');
+      } else {
+        fresh.type = 'button';
+        fresh.addEventListener('click', function () { window.location.href = 'checkout.html'; });
+      }
+      checkoutBtn = fresh;
+      return;
+    }
+    if (!totalEl || !totalEl.parentElement) return;
     checkoutBtn = document.createElement('a');
     checkoutBtn.id = 'cart-checkout-btn';
     checkoutBtn.href = 'checkout.html';
@@ -48,7 +75,7 @@
     checkoutBtn.innerHTML = '<i class="bi bi-bag-check" aria-hidden="true"></i> Оформити замовлення';
     totalEl.parentElement.insertAdjacentElement('afterend', checkoutBtn);
   }
-
+ 
   function updateCartUI() {
     ensureCheckoutButton();
     if (checkoutBtn) checkoutBtn.classList.toggle('hidden', cart.length === 0);
@@ -58,7 +85,7 @@
       badge.setAttribute('aria-label', 'Кошик, товарів: ' + quantityTotal);
     }
     if (!container) return;
-
+ 
     if (cart.length === 0) {
       var emptyMessage = document.createElement('p');
       emptyMessage.className = 'text-sm text-text-muted text-center py-8';
@@ -67,13 +94,13 @@
       if (totalEl) totalEl.textContent = '0 ₴';
       return;
     }
-
+ 
     var total = 0;
     var rows = cart.map(function (item) {
       total += item.price * item.quantity;
       var row = document.createElement('div');
       row.className = 'flex items-center justify-between gap-3 rounded-control border border-border bg-surface-raised p-3';
-
+ 
       var productInfo = document.createElement('div');
       productInfo.className = 'min-w-0 flex-1';
       var name = document.createElement('h3');
@@ -89,7 +116,7 @@
         preorderNote.textContent = (window.MobiKORCatalog && window.MobiKORCatalog.preorderNote) || 'Під замовлення';
         productInfo.appendChild(preorderNote);
       }
-
+ 
       var controls = document.createElement('div');
       controls.className = 'flex items-center gap-1';
       [['decrease', '−', 'Зменшити кількість'], ['increase', '+', 'Збільшити кількість']].forEach(function (control) {
@@ -108,7 +135,7 @@
           controls.appendChild(count);
         }
       });
-
+ 
       var removeButton = document.createElement('button');
       removeButton.type = 'button';
       removeButton.className = 'button button--secondary button--sm';
@@ -119,15 +146,15 @@
       removeIcon.className = 'bi bi-trash';
       removeIcon.setAttribute('aria-hidden', 'true');
       removeButton.appendChild(removeIcon);
-
+ 
       row.append(productInfo, controls, removeButton);
       return row;
     });
-
+ 
     container.replaceChildren.apply(container, rows);
     if (totalEl) totalEl.textContent = total.toLocaleString('uk-UA') + ' ₴';
   }
-
+ 
   function openCart() {
     if (!drawer) return;
     if (closeTimer) window.clearTimeout(closeTimer);
@@ -138,7 +165,7 @@
     window.requestAnimationFrame(function () { drawer.classList.add('is-open'); });
     if (closeBtn) closeBtn.focus();
   }
-
+ 
   function closeCart() {
     if (!drawer || drawer.classList.contains('hidden')) return;
     drawer.classList.remove('is-open');
@@ -150,16 +177,16 @@
     }, 300);
     if (openBtn) openBtn.focus();
   }
-
+ 
   window.closeCartDrawer = closeCart;
-
+ 
   if (openBtn) openBtn.addEventListener('click', openCart);
   if (closeBtn) closeBtn.addEventListener('click', closeCart);
   if (drawer) {
     drawer.addEventListener('click', function (event) {
       if (event.target === drawer) closeCart();
     });
-
+ 
     document.addEventListener('keydown', function (event) {
       if (!drawer.classList.contains('is-open')) return;
       if (event.key === 'Escape') {
@@ -167,7 +194,7 @@
         return;
       }
       if (event.key !== 'Tab' || !panel) return;
-
+ 
       var focusable = Array.from(panel.querySelectorAll('a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])'));
       if (!focusable.length) {
         event.preventDefault();
@@ -185,7 +212,7 @@
       }
     });
   }
-
+ 
   if (container) {
     container.addEventListener('click', function (event) {
       var button = event.target.closest('button[data-cart-action]');
@@ -193,7 +220,7 @@
       var id = button.getAttribute('data-id');
       var item = cart.find(function (entry) { return String(entry.id) === id; });
       if (!item) return;
-
+ 
       var action = button.getAttribute('data-cart-action');
       if (action === 'increase') item.quantity += 1;
       else if (action === 'decrease') {
@@ -204,14 +231,14 @@
       updateCartUI();
     });
   }
-
+ 
   // Делегування: кнопки «В кошик» тепер з'являються після завантаження каталогу з БД
   document.addEventListener('click', function (event) {
     var btn = event.target.closest && event.target.closest('.btn-add-to-cart');
     if (!btn) return;
     var id = btn.getAttribute('data-id');
     var name = btn.getAttribute('data-name');
-       var price = parseFloat(btn.getAttribute('data-price')) || 0;
+    var price = parseFloat(btn.getAttribute('data-price')) || 0;
     var preorder = btn.getAttribute('data-preorder') === '1';
     // id = «товар» або «товар:колір», тож кожен колір — окремий рядок кошика
     var existing = cart.find(function (item) { return String(item.id) === id; });
@@ -221,11 +248,11 @@
     updateCartUI();
     openCart();
   });
-
+ 
   // Ціни й назви в кошику беремо з БД, а не з localStorage:
   // так підміна ціни в DevTools не змінює суму, а зняті з продажу товари зникають.
   // (Остаточно суму перераховуватиме сервер під час оформлення замовлення.)
-   function syncWithCatalog() {
+  function syncWithCatalog() {
     if (!cart.length || !window.MobiKORCatalog) return Promise.resolve();
     return window.MobiKORCatalog.load()
       .then(function (products) {
@@ -257,10 +284,10 @@
         console.warn('Ціни в кошику не вдалося звірити з каталогом.', error);
       });
   }
-
+ 
   updateCartUI();
   var ready = syncWithCatalog();
-
+ 
   // Для checkout.html: актуальний (звірений з БД) вміст кошика та очищення після замовлення
   window.MobiKORCart = {
     ready: ready,
@@ -272,3 +299,4 @@
     }
   };
 })();
+ 

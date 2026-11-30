@@ -30,6 +30,14 @@
     var checked = form.querySelector('input[name="delivery"]:checked');
     return checked ? checked.value : 'pickup';
   }
+  // Літери (укр./лат.), пробіл, апостроф, дефіс, крапка; щонайменше 2 літери поспіль
+  var LETTERS = 'A-Za-zА-ЯЁа-яёІіЇїЄєҐґ';
+  var NAME_RE = new RegExp('^[' + LETTERS + "'’ .-]{2,80}$");
+  var CITY_RE = new RegExp('^[' + LETTERS + "'’ .()-]{2,80}$");
+  var HAS_LETTERS = new RegExp('[' + LETTERS + ']{2}');
+  function nameOk(value) { return NAME_RE.test(value) && HAS_LETTERS.test(value); }
+  function cityOk(value) { return CITY_RE.test(value) && HAS_LETTERS.test(value); }
+  function branchOk(value) { return value.length <= 120 && /\d/.test(value) && !/[<>{}]/.test(value); }
   function phoneOk(value) {
     return /^(380\d{9}|0\d{9})$/.test(String(value || '').replace(/\D/g, ''));
   }
@@ -77,9 +85,12 @@
     var city = $('co-city').value.trim();
     var branch = $('co-branch').value.trim();
     if (!items.length) return showStatus('Кошик порожній.', true);
-    if (name.length < 2) return showError('Вкажіть ім’я та прізвище.');
+    if (!nameOk(name)) return showError('Вкажіть ім’я та прізвище літерами.');
     if (!phoneOk(phone)) return showError('Введіть номер повністю: 0XXXXXXXXX або +380XXXXXXXXX.');
-    if (delivery === 'nova_poshta' && (!city || !branch)) return showError('Вкажіть місто й відділення Нової Пошти.');
+    if (delivery === 'nova_poshta') {
+      if (!cityOk(city)) return showError('Вкажіть назву міста літерами (наприклад, Київ або Івано-Франківськ).');
+      if (!branchOk(branch)) return showError('Вкажіть номер відділення або поштомату (наприклад, Відділення №5).');
+    }
  
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;

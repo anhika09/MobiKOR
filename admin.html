@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Панель керування MobiKOR.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0a1020">
+    <script>
+        try {
+            var savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+        } catch (error) {
+            console.warn('Theme preference could not be read.', error);
+        }
+    </script>
+    <title>Адмін-панель — MobiKOR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+ 
+<body class="bg-page text-text min-h-dvh" data-page="admin">
+    <div id="site-header"></div>
+ 
+    <main class="site-section" id="main">
+        <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <h1 class="text-h1 font-bold tracking-tight text-text mb-1">Адмін-панель</h1>
+                <p class="text-sm text-text-muted m-0" id="admin-who">Перевіряємо доступ…</p>
+            </div>
+            <a href="account.html" class="button button--secondary text-sm py-2 no-underline"><i class="bi bi-person" aria-hidden="true"></i> Мій кабінет</a>
+        </header>
+ 
+        <!-- Немає доступу / не увійшли -->
+        <div id="admin-denied" class="hidden p-6 rounded-2xl border border-border bg-surface">
+            <p class="text-text m-0 mb-3" id="admin-denied-text">Ця сторінка доступна лише адміністратору та майстрам.</p>
+            <a href="account.html?next=admin.html" class="button button--primary text-sm py-2 no-underline">Увійти</a>
+        </div>
+ 
+        <div id="admin-view" class="hidden">
+            <div class="flex gap-2 mb-6" role="tablist" aria-label="Розділи">
+                <button type="button" role="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="true" class="button button--primary text-sm py-2"><i class="bi bi-bag" aria-hidden="true"></i> Замовлення</button>
+                <button type="button" role="tab" id="tab-repairs" aria-controls="panel-repairs" aria-selected="false" class="button button--secondary text-sm py-2"><i class="bi bi-tools" aria-hidden="true"></i> Ремонти</button>
+            </div>
+ 
+            <p id="admin-message" class="hidden text-sm rounded-lg border p-3 mb-4" role="status" aria-live="polite"></p>
+ 
+            <!-- Замовлення (лише admin) -->
+            <section id="panel-orders" role="tabpanel" aria-labelledby="tab-orders">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <label for="orders-filter" class="text-sm text-text-muted">Статус:</label>
+                    <select id="orders-filter" class="field !w-auto">
+                        <option value="">Усі</option>
+                        <option value="new" selected>Нові</option>
+                        <option value="confirmed">Підтверджені</option>
+                        <option value="shipped">Відправлені</option>
+                        <option value="done">Виконані</option>
+                        <option value="cancelled">Скасовані</option>
+                    </select>
+                    <button type="button" id="orders-reload" class="button button--secondary text-sm py-2"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Оновити</button>
+                </div>
+                <div id="orders-list" class="space-y-3"></div>
+            </section>
+ 
+            <!-- Ремонти (admin і master) -->
+            <section id="panel-repairs" role="tabpanel" aria-labelledby="tab-repairs" class="hidden">
+                <details class="mb-6 rounded-2xl border border-border bg-surface p-5">
+                    <summary class="cursor-pointer font-semibold text-text"><i class="bi bi-plus-circle text-accent-text" aria-hidden="true"></i> Прийняти новий ремонт</summary>
+                    <form id="new-repair-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4" novalidate>
+                        <div>
+                            <label for="nr-name" class="block text-sm font-medium text-text mb-2">Ім’я клієнта *</label>
+                            <input id="nr-name" maxlength="100" class="field" required>
+                        </div>
+                        <div>
+                            <label for="nr-phone" class="block text-sm font-medium text-text mb-2">Телефон клієнта *</label>
+                            <input id="nr-phone" type="tel" inputmode="tel" class="field" placeholder="+380 __ ___ __ __" required>
+                            <small class="block mt-1 text-xs text-text-muted">Якщо клієнт зареєстрований з цим номером — ремонт з’явиться в його кабінеті</small>
+                        </div>
+                        <div>
+                            <label for="nr-device" class="block text-sm font-medium text-text mb-2">Пристрій *</label>
+                            <input id="nr-device" maxlength="100" class="field" placeholder="Apple iPhone 13" required>
+                        </div>
+                        <div>
+                            <label for="nr-estimate" class="block text-sm font-medium text-text mb-2">Попередній кошторис, ₴</label>
+                            <input id="nr-estimate" type="number" min="0" step="1" class="field" placeholder="можна пізніше">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="nr-problem" class="block text-sm font-medium text-text mb-2">Несправність *</label>
+                            <textarea id="nr-problem" rows="2" maxlength="2000" class="field" required></textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <button type="submit" class="button button--primary py-2.5">Створити квитанцію</button>
+                        </div>
+                    </form>
+                </details>
+ 
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <label for="repairs-filter" class="text-sm text-text-muted">Статус:</label>
+                    <select id="repairs-filter" class="field !w-auto">
+                        <option value="active" selected>Активні</option>
+                        <option value="">Усі</option>
+                        <option value="approval">Очікують погодження</option>
+                        <option value="ready">Готові до видачі</option>
+                        <option value="done">Видані</option>
+                        <option value="cancelled">Скасовані</option>
+                    </select>
+                    <input id="repairs-search" type="search" class="field !w-auto" placeholder="Код, телефон або пристрій" aria-label="Пошук ремонту">
+                    <button type="button" id="repairs-reload" class="button button--secondary text-sm py-2"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Оновити</button>
+                </div>
+                <div id="repairs-list" class="space-y-3"></div>
+            </section>
+        </div>
+    </main>
+    <div id="site-footer"></div>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/catalog-api.js" defer></script>
+    <script src="js/session-badge.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/admin.js" defer></script>
+    <script src="js/cart.js" defer></script>
+</body>
+ 
+</html>
+ 

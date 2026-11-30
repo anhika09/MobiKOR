@@ -228,8 +228,32 @@
   }
  
   // ---------- Мої ремонти / трекер ----------
-  function repairCard(r, events) {
-    var timeline = (events || []).slice().sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); })
+  // Телефон сервісу для кнопки «Зв’язатися з майстром». Впиши свій, напр. '+380671234567'.
+  // Якщо порожньо — кнопка веде на сторінку ремонту.
+  var SERVICE_PHONE = '';
+ 
+  // mode: 'own' — мій ремонт у кабінеті (можна погодити кошторис), 'track' — трекер без входу
+  function approvalBox(r, mode) {
+    if (r.status !== 'approval') return '';
+    var contact = SERVICE_PHONE
+      ? '<a href="tel:' + esc(SERVICE_PHONE.replace(/[^\d+]/g, '')) + '" class="button button--secondary text-sm py-2 no-underline"><i class="bi bi-telephone" aria-hidden="true"></i> Зв’язатися з майстром</a>'
+      : '<a href="repair.html" class="button button--secondary text-sm py-2 no-underline"><i class="bi bi-telephone" aria-hidden="true"></i> Зв’язатися з майстром</a>';
+    var head = '<div class="mt-3 rounded-xl border border-accent-text/40 bg-accent/10 p-3">' +
+      '<p class="text-sm font-semibold text-text m-0 mb-1">Потрібне ваше погодження</p>' +
+      '<p class="text-sm text-text m-0 mb-3">Кошторис ремонту: <span class="font-bold">' + esc(money(r.estimate)) + '</span></p>';
+    if (mode !== 'own') {
+      return head + '<p class="text-sm text-text-muted m-0 mb-3">Щоб погодити кошторис, увійдіть у кабінет під акаунтом з цим номером телефону.</p>' +
+        '<div class="flex flex-wrap gap-2">' + contact + '</div></div>';
+    }
+    return head + '<div class="flex flex-wrap gap-2">' +
+        '<button type="button" class="button button--primary text-sm py-2" data-estimate="approve" data-code="' + esc(r.receipt_code) + '"><i class="bi bi-check2-circle" aria-hidden="true"></i> Погодити кошторис</button>' +
+        '<button type="button" class="button button--secondary text-sm py-2" data-estimate="refuse" data-code="' + esc(r.receipt_code) + '">Відмовитись</button>' +
+        contact +
+      '</div></div>';
+  }
+ 
+  function repairCard(r, events, mode) {
+    var timeline = (events || []).filter(function (ev) { return ev.is_public !== false; }).slice().sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); })
       .map(function (ev) {
         return '<li class="relative pl-5 pb-3 border-l border-border last:pb-0">' +
           '<span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent"></span>' +
@@ -248,6 +272,7 @@
       '<p class="text-xs text-text-muted m-0 mb-3">Квитанція ' + esc(r.receipt_code) + (price ? ' · ' + esc(price) : '') + '</p>' +
       (r.problem ? '<p class="text-sm text-text-muted mt-0 mb-3">' + esc(r.problem) + '</p>' : '') +
       (timeline ? '<ol class="list-none p-0 m-0 ml-1.5">' + timeline + '</ol>' : '') +
+      approvalBox(r, mode) +
     '</div>';
   }
  
@@ -257,7 +282,7 @@
       box.innerHTML = '<p class="text-sm text-text-muted m-0">Ремонтів поки немає. Квитанції, оформлені на ваш акаунт, з’являться тут.</p>';
       return;
     }
-    box.innerHTML = list.map(function (r) { return repairCard(r, r.repair_event); }).join('');
+    box.innerHTML = list.map(function (r) { return repairCard(r, r.repair_event, 'own'); }).join('');
   }
  
   $('track-form').addEventListener('submit', function (e) {
@@ -286,7 +311,28 @@
         out.innerHTML = '<p class="text-sm text-text-muted m-0">Квитанцію не знайдено. Перевірте номер квитанції й телефон.</p>';
         return;
       }
-      out.innerHTML = repairCard(res.data, res.data.events);
+      out.innerHTML = repairCard(res.data, res.data.events, 'track');
+    });
+  });
+ 
+  // Погодження / відмова від кошторису (лише власник; перевіряє функція respond_estimate)
+  $('my-repairs').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-estimate]');
+    if (!btn) return;
+    var approve = btn.dataset.estimate === 'approve';
+    if (!approve && !window.confirm('Відмовитися від ремонту? Пристрій можна буде забрати в сервісному центрі.')) return;
+    btn.disabled = true;
+    client.rpc('respond_estimate', { p_code: btn.dataset.code, p_approve: approve }).then(function (res) {
+      btn.disabled = false;
+      if (res.error) {
+        var t = res.error.message || '';
+        flash(/[а-яіїєґ]/i.test(t) ? t : 'Не вдалося зберегти відповідь. Спробуйте ще раз.');
+        return;
+      }
+      flash(approve ? 'Дякуємо! Кошторис погоджено, майстер починає ремонт.' : 'Ви відмовилися від ремонту. Пристрій можна забрати в сервісному центрі.');
+      client.auth.getSession().then(function (r) {
+        if (r.data && r.data.session) loadRepairs(r.data.session.user);
+      });
     });
   });
  
@@ -305,15 +351,27 @@
       $('profile-name').value = name;
       $('profile-phone').value = p.phone || (user.user_metadata && user.user_metadata.phone) || '';
     });
+    // Посилання на адмінку — лише для admin / master (дані захищає БД, це лише кнопка)
+    client.rpc('my_role').then(function (res) {
+      var link = $('admin-link');
+      if (link) link.classList.toggle('hidden', !(res.data === 'admin' || res.data === 'master'));
+    });
+    // .eq('user_id') — щоб адмін у своєму кабінеті бачив лише СВОЇ замовлення, а не всі
     client.from('orders')
       .select('id_order, status, total, delivery, np_city, np_branch, ttn, created_at, order_item(line_no, product_name, color_name, quantity, unit_price)')
+      .eq('user_id', user.id)
       .order('created_at', { ascending: false })
       .then(function (res) {
         if (res.error) { $('my-orders').innerHTML = '<p class="text-sm text-text-muted m-0">Не вдалося завантажити замовлення.</p>'; return; }
         renderOrders(res.data || []);
       });
+    loadRepairs(user);
+  }
+ 
+  function loadRepairs(user) {
     client.from('repair')
-      .select('receipt_code, device, problem, status, estimate, final_price, accepted_at, updated_at, repair_event(status, note, created_at)')
+      .select('receipt_code, device, problem, status, estimate, final_price, accepted_at, updated_at, repair_event(status, note, is_public, created_at)')
+      .eq('user_id', user.id)
       .order('accepted_at', { ascending: false })
       .then(function (res) {
         if (res.error) { $('my-repairs').innerHTML = '<p class="text-sm text-text-muted m-0">Не вдалося завантажити ремонти.</p>'; return; }
