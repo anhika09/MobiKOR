@@ -45,6 +45,7 @@
             <div class="flex gap-2 mb-6" role="tablist" aria-label="Розділи">
                 <button type="button" role="tab" id="tab-orders" aria-controls="panel-orders" aria-selected="true" class="button button--primary text-sm py-2"><i class="bi bi-bag" aria-hidden="true"></i> Замовлення</button>
                 <button type="button" role="tab" id="tab-repairs" aria-controls="panel-repairs" aria-selected="false" class="button button--secondary text-sm py-2"><i class="bi bi-tools" aria-hidden="true"></i> Ремонти</button>
+                <button type="button" role="tab" id="tab-contacts" aria-controls="panel-contacts" aria-selected="false" class="button button--secondary text-sm py-2"><i class="bi bi-envelope" aria-hidden="true"></i> Заявки <span id="contacts-badge" class="hidden ml-1 min-w-5 px-1.5 rounded-full bg-red-500 text-white text-xs font-bold leading-5" aria-label="Нових заявок"></span></button>
             </div>
  
             <p id="admin-message" class="hidden text-sm rounded-lg border p-3 mb-4" role="status" aria-live="polite"></p>
@@ -112,6 +113,22 @@
                     <button type="button" id="repairs-reload" class="button button--secondary text-sm py-2"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Оновити</button>
                 </div>
                 <div id="repairs-list" class="space-y-3"></div>
+            </section>
+ 
+            <!-- Заявки з форми «Напиши нам» (admin і master) -->
+            <section id="panel-contacts" role="tabpanel" aria-labelledby="tab-contacts" class="hidden">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <label for="contacts-filter" class="text-sm text-text-muted">Статус:</label>
+                    <select id="contacts-filter" class="field !w-auto">
+                        <option value="open" selected>Нові та в роботі</option>
+                        <option value="new">Нові</option>
+                        <option value="in_progress">В роботі</option>
+                        <option value="closed">Закриті</option>
+                        <option value="">Усі</option>
+                    </select>
+                    <button type="button" id="contacts-reload" class="button button--secondary text-sm py-2"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Оновити</button>
+                </div>
+                <div id="contacts-list" class="space-y-3"></div>
             </section>
         </div>
     </main>

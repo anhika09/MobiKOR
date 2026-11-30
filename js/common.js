@@ -162,9 +162,48 @@
       }
     });
 
-    if (firstInvalidField) firstInvalidField.focus();
-    else showSuccess(contactForm);
+       if (firstInvalidField) { firstInvalidField.focus(); return; }
+    sendContact(contactForm);
   });
+
+  // Відправка заявки в базу (Supabase → функція submit_contact). Заявки бачить адмінка.
+  function sendContact(form) {
+    var button = form.querySelector('button[type="submit"]');
+    var trap = form.querySelector('[name="company"]');
+    if (trap && trap.value) { showSuccess(form); form.reset(); return; }   // бот заповнив приховане поле
+    var cfg = window.MobiKORCatalog && window.MobiKORCatalog.config;
+    if (!cfg || !window.fetch) { showSendError(form, 'Не вдалося надіслати заявку. Зателефонуйте нам, будь ласка.'); return; }
+    var value = function (name) { var f = form.querySelector('[name="' + name + '"]'); return f ? f.value.trim() : ''; };
+    if (button) button.disabled = true;
+    fetch(cfg.url + '/rest/v1/rpc/submit_contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: cfg.key },
+      body: JSON.stringify({
+        p_type: value('request-type'), p_name: value('name') || null, p_email: value('email'),
+        p_phone: value('phone'), p_message: value('message') || null
+      })
+    }).then(function (res) {
+      if (res.ok) { showSuccess(form); form.reset(); return; }
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        var text = body && body.message;
+        showSendError(form, /[а-яіїєґ]/i.test(text || '') ? text : 'Не вдалося надіслати заявку. Спробуйте ще раз.');
+      });
+    }).catch(function () {
+      showSendError(form, 'Немає зв’язку з сервером. Перевірте інтернет і спробуйте ще раз.');
+    }).then(function () {
+      if (button) button.disabled = false;
+    });
+  }
+
+  function showSendError(form, text) {
+    clearSuccess(form);
+    var box = document.createElement('p');
+    box.className = 'field-error';
+    box.setAttribute('role', 'alert');
+    box.textContent = text;
+    form.insertAdjacentElement('afterend', box);
+    successElements.set(form, box);
+  }
 })();
 
 // ---------- 1. Перемикач теми (Dark / Light) ----------

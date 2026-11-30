@@ -24,7 +24,10 @@
   var ORDER_STATUS = {
     new: 'Нове', confirmed: 'Підтверджено', shipped: 'Відправлено', done: 'Виконано', cancelled: 'Скасовано'
   };
+  var CONTACT_STATUS = { new: 'Нова', in_progress: 'В роботі', closed: 'Закрита' };
+  var CONTACT_TYPE = { repair: 'Ремонт', shop: 'Товар', other: 'Інше' };
   var role = null;
+  var contactsCache = [];
   var repairsCache = [];
  
   function $(id) { return document.getElementById(id); }
@@ -64,17 +67,20 @@
  
   // ---------- Вкладки ----------
   function showTab(name) {
-    ['orders', 'repairs'].forEach(function (t) {
+    ['orders', 'repairs', 'contacts'].forEach(function (t) {
       var on = t === name;
       $('panel-' + t).classList.toggle('hidden', !on);
       $('tab-' + t).setAttribute('aria-selected', on ? 'true' : 'false');
       $('tab-' + t).classList.toggle('button--primary', on);
       $('tab-' + t).classList.toggle('button--secondary', !on);
     });
-    if (name === 'orders') loadOrders(); else loadRepairs();
+    if (name === 'orders') loadOrders();
+    else if (name === 'repairs') loadRepairs();
+    else loadContacts();
   }
   $('tab-orders').addEventListener('click', function () { showTab('orders'); });
   $('tab-repairs').addEventListener('click', function () { showTab('repairs'); });
+  $('tab-contacts').addEventListener('click', function () { showTab('contacts'); });
  
   // ---------- Замовлення ----------
   function orderCard(o) {
@@ -284,6 +290,95 @@
     });
   });
  
+  // ---------- Заявки з форми «Напиши нам» ----------
+  function updateContactsBadge() {
+    client.from('contact_request').select('id_request').eq('status', 'new').limit(999).then(function (res) {
+      var n = (res.data || []).length;
+      var badge = $('contacts-badge');
+      badge.textContent = String(n);
+      badge.classList.toggle('hidden', !n);
+    });
+  }
+ 
+  function contactCard(c) {
+    var mail = String(c.email || '');
+    return '<details class="rounded-xl border border-border bg-surface p-4"' + (c.status === 'new' ? ' open' : '') + '>' +
+      '<summary class="cursor-pointer flex flex-wrap items-center gap-x-4 gap-y-1">' +
+        '<span class="font-semibold text-text">' + esc(c.name || 'Без імені') + '</span>' +
+        '<span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-accent/15 text-accent-text">' + esc(CONTACT_TYPE[c.request_type] || c.request_type) + '</span>' +
+        '<span class="text-xs font-semibold px-2 py-0.5 rounded-md ' + (c.status === 'new' ? 'bg-red-500/15 text-red-400' : 'bg-success/15 text-success') + '">' + esc(CONTACT_STATUS[c.status] || c.status) + '</span>' +
+        '<span class="text-sm text-text-muted ml-auto">' + esc(formatDate(c.created_at)) + '</span>' +
+      '</summary>' +
+      '<div class="mt-3 grid gap-5 lg:grid-cols-2">' +
+        '<div class="text-sm">' +
+          '<p class="m-0 mb-1 text-text">Телефон: ' + telLink(c.phone) + '</p>' +
+          '<p class="m-0 mb-2 text-text">Пошта: <a class="text-accent-text" href="mailto:' + esc(encodeURIComponent(mail).replace(/%40/g, '@')) + '">' + esc(mail) + '</a></p>' +
+          '<p class="m-0 text-text-muted whitespace-pre-line">' + (c.message ? esc(c.message) : 'Без опису') + '</p>' +
+        '</div>' +
+        '<form class="contact-form space-y-3" data-id="' + esc(c.id_request) + '">' +
+          '<select name="status" class="field" aria-label="Статус заявки">' + options(CONTACT_STATUS, c.status) + '</select>' +
+          '<textarea name="note" rows="2" maxlength="2000" class="field" placeholder="Нотатка: що домовились">' + esc(c.staff_note || '') + '</textarea>' +
+          '<div class="flex flex-wrap gap-2">' +
+            '<button type="submit" class="button button--primary py-2 text-sm">Зберегти</button>' +
+            (c.request_type === 'repair' ? '<button type="button" class="button button--secondary py-2 text-sm" data-to-repair="' + esc(c.id_request) + '"><i class="bi bi-tools" aria-hidden="true"></i> Створити квитанцію</button>' : '') +
+          '</div>' +
+        '</form>' +
+      '</div>' +
+    '</details>';
+  }
+ 
+  function loadContacts() {
+    var box = $('contacts-list');
+    box.innerHTML = '<p class="text-sm text-text-muted m-0">Завантаження…</p>';
+    var q = client.from('contact_request')
+      .select('id_request, request_type, name, email, phone, message, status, staff_note, created_at')
+      .order('created_at', { ascending: false }).limit(300);
+    var f = $('contacts-filter').value;
+    if (f === 'open') q = q.not('status', 'eq', 'closed');
+    else if (f) q = q.eq('status', f);
+    q.then(function (res) {
+      if (res.error) { box.innerHTML = '<p class="text-sm text-text-muted m-0">Не вдалося завантажити заявки.</p>'; return; }
+      contactsCache = res.data || [];
+      box.innerHTML = contactsCache.length ? contactsCache.map(contactCard).join('') : '<p class="text-sm text-text-muted m-0">Заявок немає.</p>';
+    });
+    updateContactsBadge();
+  }
+  $('contacts-filter').addEventListener('change', loadContacts);
+  $('contacts-reload').addEventListener('click', loadContacts);
+ 
+  $('contacts-list').addEventListener('submit', function (e) {
+    var form = e.target.closest('.contact-form');
+    if (!form) return;
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    client.rpc('staff_update_contact', {
+      p_id: Number(form.dataset.id), p_status: form.elements.status.value, p_note: form.elements.note.value.trim() || null
+    }).then(function (res) {
+      btn.disabled = false;
+      if (res.error) { say(errorText(res.error)); return; }
+      say('Заявку збережено.', true);
+      loadContacts();
+    });
+  });
+ 
+  // «Створити квитанцію» — переносить ім'я, телефон і опис у форму нового ремонту
+  $('contacts-list').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-to-repair]');
+    if (!btn) return;
+    var c = contactsCache.filter(function (x) { return String(x.id_request) === btn.dataset.toRepair; })[0];
+    if (!c) return;
+    $('nr-name').value = c.name || '';
+    $('nr-phone').value = c.phone || '';
+    $('nr-problem').value = c.message || '';
+    $('nr-device').value = '';
+    showTab('repairs');
+    var details = $('new-repair-form').closest('details');
+    if (details) details.open = true;
+    $('nr-device').focus();
+    say('Дані із заявки перенесено. Вкажіть пристрій і створіть квитанцію, а заявку потім позначте «Закрита».', true);
+  });
+ 
   // ---------- Старт: хто зайшов ----------
   client.auth.getSession().then(function (res) {
     var session = res.data && res.data.session;
@@ -297,6 +392,7 @@
       $('admin-denied').classList.add('hidden');
       $('admin-view').classList.remove('hidden');
       $('admin-who').textContent = (role === 'admin' ? 'Адміністратор' : 'Майстер') + ' · ' + (session.user.email || '');
+      updateContactsBadge();
       if (role !== 'admin') {
         $('tab-orders').classList.add('hidden');
         showTab('repairs');
