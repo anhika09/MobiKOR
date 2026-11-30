@@ -146,7 +146,8 @@
     formatPrice: formatPrice,
     swatchesHtml: swatchesHtml,
     allowPreorder: ALLOW_PREORDER,
-    preorderNote: PREORDER_NOTE
+    preorderNote: PREORDER_NOTE,
+    config: { url: SUPABASE_URL, key: SUPABASE_KEY } // для js/auth.js (той самий публічний ключ)
   };
 })();
  

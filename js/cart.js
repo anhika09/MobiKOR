@@ -37,7 +37,21 @@
     }
   }
 
+    // Кнопка «Оформити замовлення» під сумою в кошику (створюється один раз)
+  var checkoutBtn = null;
+  function ensureCheckoutButton() {
+    if (checkoutBtn || !totalEl || !totalEl.parentElement) return;
+    checkoutBtn = document.createElement('a');
+    checkoutBtn.id = 'cart-checkout-btn';
+    checkoutBtn.href = 'checkout.html';
+    checkoutBtn.className = 'button button--primary w-full mt-3 py-2.5 no-underline flex items-center justify-center gap-2';
+    checkoutBtn.innerHTML = '<i class="bi bi-bag-check" aria-hidden="true"></i> Оформити замовлення';
+    totalEl.parentElement.insertAdjacentElement('afterend', checkoutBtn);
+  }
+
   function updateCartUI() {
+    ensureCheckoutButton();
+    if (checkoutBtn) checkoutBtn.classList.toggle('hidden', cart.length === 0);
     var quantityTotal = cart.reduce(function (sum, item) { return sum + item.quantity; }, 0);
     if (badge) {
       badge.textContent = String(quantityTotal);
@@ -211,9 +225,9 @@
   // Ціни й назви в кошику беремо з БД, а не з localStorage:
   // так підміна ціни в DevTools не змінює суму, а зняті з продажу товари зникають.
   // (Остаточно суму перераховуватиме сервер під час оформлення замовлення.)
-  function syncWithCatalog() {
-    if (!cart.length || !window.MobiKORCatalog) return;
-    window.MobiKORCatalog.load()
+   function syncWithCatalog() {
+    if (!cart.length || !window.MobiKORCatalog) return Promise.resolve();
+    return window.MobiKORCatalog.load()
       .then(function (products) {
         var byId = {};
         products.forEach(function (p) { byId[p.id] = p; });
@@ -245,5 +259,16 @@
   }
 
   updateCartUI();
-  syncWithCatalog();
+  var ready = syncWithCatalog();
+
+  // Для checkout.html: актуальний (звірений з БД) вміст кошика та очищення після замовлення
+  window.MobiKORCart = {
+    ready: ready,
+    items: function () { return cart.map(function (item) { return Object.assign({}, item); }); },
+    clear: function () {
+      cart = [];
+      saveCart();
+      updateCartUI();
+    }
+  };
 })();
