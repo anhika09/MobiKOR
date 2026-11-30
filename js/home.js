@@ -9,7 +9,7 @@
  
   var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
  
-  new Swiper(aboutEl, {
+  var aboutSwiper = new Swiper(aboutEl, {
     loop: true,
     effect: 'slide',
     speed: 600,
@@ -48,6 +48,18 @@
       nextSlideMessage: 'Наступне фото',
       paginationBulletMessage: 'Перейти до слайду {{index}}',
     },
+  });
+
+  aboutEl.addEventListener('focusin', function () {
+    if (aboutSwiper && aboutSwiper.autoplay && aboutSwiper.autoplay.running) {
+      aboutSwiper.autoplay.stop();
+    }
+  });
+
+  aboutEl.addEventListener('focusout', function () {
+    if (aboutSwiper && aboutSwiper.autoplay && !aboutSwiper.autoplay.running && !motionQuery.matches) {
+      aboutSwiper.autoplay.start();
+    }
   });
 })();
  

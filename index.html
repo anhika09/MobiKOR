@@ -16,15 +16,29 @@
         }
     </script>
     <title>MobiKOR — сервісний центр і магазин оригінальних гаджетів</title>
+
+    <!-- Resource Hints: швидкий handshake до сторонніх CDN -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/tailwind-config.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+    
+    <!-- Некритичні CSS стилі бібліотек: завантаження без блокування першого екрана -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+    </noscript>
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
 
 <body class="bg-page text-text min-h-dvh" data-page="home">
+    <a href="#home" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:font-semibold focus:rounded-control focus:shadow-xl focus:outline-none">Перейти до основного вмісту</a>
     <div id="site-header"></div>
 
     <main id="home">
@@ -32,7 +46,7 @@
         <header
             class="hero relative isolate flex min-h-[clamp(520px,60vw,760px)] items-center overflow-hidden bg-page px-4 py-10 text-text sm:px-6 md:min-h-[680px] lg:px-8"
             id="hero">
-            <article class="hero__content relative z-10 max-w-[640px]" id="hero-text">
+            <div class="hero__content relative z-10 max-w-[640px]" id="hero-text">
                 <h1 class="text-display font-bold leading-tight tracking-tight mb-4 text-text" id="hero-title">
                     Сервісний центр та магазин оригінальних гаджетів MobiKOR
                 </h1>
@@ -63,16 +77,14 @@
                     </ul>
                 </nav>
                 <p class="hero-tags text-sm text-text-muted font-medium m-0">Смартфони / Ноутбуки / Аудіогаджети</p>
-            </article>
+            </div>
 
             <!-- Відео на фоні -->
-            <figure class="absolute inset-0 -z-10 m-0">
-                <video muted loop playsinline preload="metadata" aria-label="Відео діагностики пристрою"
+            <figure class="absolute inset-0 -z-10 m-0" aria-hidden="true">
+                <video muted loop playsinline preload="none" tabindex="-1"
                     class="w-full h-full object-cover">
                     <source src="assets/hero_loop_light.mp4" type="video/mp4">
-                    Ваш браузер не підтримує відтворення відео.
                 </video>
-                <figcaption class="sr-only">Відео діагностики пристрою</figcaption>
             </figure>
         </header>
 
@@ -80,9 +92,9 @@
         <section id="about" class="bg-section py-12 md:py-16 lg:py-20 border-t border-b border-border"
             aria-labelledby="about-title">
             <div class="container-page">
-                <h2 class="text-sm font-semibold uppercase tracking-wider text-accent-text mb-2" id="about-title"
-                    data-aos="fade-up">Про нас</h2>
-                <h3 class="text-h2 font-bold text-text mb-6" data-aos="fade-up" data-aos-delay="50">Чому MobiKOR?</h3>
+                <p class="text-sm font-semibold uppercase tracking-wider text-accent-text mb-2"
+                    data-aos="fade-up">Про нас</p>
+                <h2 class="text-h2 font-bold text-text mb-6" id="about-title" data-aos="fade-up" data-aos-delay="50">Чому MobiKOR?</h2>
 
                 <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-14 items-start">
                     <div data-aos="fade-right">
@@ -107,26 +119,26 @@
                         </div>
 
                         <!-- Зелені плашки переваг -->
-                        <aside class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6" aria-label="Наші переваги">
-                            <article
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6" aria-label="Наші переваги">
+                            <div
                                 class="card-lift p-4 rounded-control bg-success/15 border border-success/40 flex flex-col justify-center min-h-[100px]">
-                                <h4
+                                <h3
                                     class="text-sm font-bold uppercase tracking-wider text-success mb-1 flex items-center gap-1.5">
                                     <i class="bi bi-check-lg text-base" aria-hidden="true"></i> Якість
-                                </h4>
+                                </h3>
                                 <p class="text-sm leading-normal text-text m-0">Оригінальні запчастини, прозорий
                                     кошторис і перевірка якості перед видачею.</p>
-                            </article>
-                            <article
+                            </div>
+                            <div
                                 class="card-lift p-4 rounded-control bg-success/15 border border-success/40 flex flex-col justify-center min-h-[100px]">
-                                <h4
+                                <h3
                                     class="text-sm font-bold uppercase tracking-wider text-success mb-1 flex items-center gap-1.5">
                                     <i class="bi bi-check-lg text-base" aria-hidden="true"></i> Контроль
-                                </h4>
+                                </h3>
                                 <p class="text-sm leading-normal text-text m-0">Квитанція та онлайн-трекінг кожного
                                     кроку ремонту без дзвінків і очікування.</p>
-                            </article>
-                        </aside>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Фото магазину / Swiper карусель на одному рівні з першим параграфом -->
@@ -135,6 +147,7 @@
                         <div class="swiper-wrapper">
                             <div class="swiper-slide relative w-full h-full">
                                 <img src="assets/photo1.jpg" alt="Майстри ремонтують електроніку в майстерні"
+                                    width="800" height="600" decoding="async"
                                     class="w-full h-full object-cover">
                                 <div
                                     class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-[#0a1020]/90 to-transparent text-white text-sm font-medium z-10">
@@ -143,6 +156,7 @@
                             </div>
                             <div class="swiper-slide relative w-full h-full">
                                 <img src="assets/photo2.jpg" alt="Робоче місце сервісного центру"
+                                    width="800" height="600" loading="lazy" decoding="async"
                                     class="w-full h-full object-cover">
                                 <div
                                     class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-[#0a1020]/90 to-transparent text-white text-sm font-medium z-10">
@@ -151,6 +165,7 @@
                             </div>
                             <div class="swiper-slide relative w-full h-full">
                                 <img src="assets/photo3.jpg" alt="Інженери MobiKOR діагностують пристрій"
+                                    width="800" height="600" loading="lazy" decoding="async"
                                     class="w-full h-full object-cover">
                                 <div
                                     class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-[#0a1020]/90 to-transparent text-white text-sm font-medium z-10">
@@ -159,6 +174,7 @@
                             </div>
                             <div class="swiper-slide relative w-full h-full">
                                 <img src="assets/photo4.jpg" alt="Обладнання для ремонту гаджетів"
+                                    width="800" height="600" loading="lazy" decoding="async"
                                     class="w-full h-full object-cover">
                                 <div
                                     class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-[#0a1020]/90 to-transparent text-white text-sm font-medium z-10">
@@ -191,9 +207,9 @@
         <!-- 3. Як ми працюємо: світлі картки -->
         <section id="repair" class="bg-page py-12 md:py-16 lg:py-20" aria-labelledby="repair-title">
             <div class="container-page">
-                <h2 class="text-sm font-semibold uppercase tracking-wider text-accent-text mb-2" id="repair-title"
-                    data-aos="fade-up">Як ми працюємо?</h2>
-                <h3 class="text-h2 font-bold text-text mb-2" data-aos="fade-up" data-aos-delay="50">4 етапи ремонту</h3>
+                <p class="text-sm font-semibold uppercase tracking-wider text-accent-text mb-2"
+                    data-aos="fade-up">Як ми працюємо?</p>
+                <h2 class="text-h2 font-bold text-text mb-2" id="repair-title" data-aos="fade-up" data-aos-delay="50">4 етапи ремонту</h2>
                 <p class="max-w-[60ch] text-text-muted text-base mb-8 leading-relaxed" data-aos="fade-up"
                     data-aos-delay="100">Зрозумілий процес: ви знаєте, що відбувається на кожному етапі.</p>
 
@@ -205,8 +221,8 @@
                             <span
                                 class="process-step-number absolute top-4 right-4 w-7 h-7 rounded-full bg-accent text-white font-bold text-sm flex items-center justify-center">1</span>
                             <img class="w-14 h-14 object-contain mb-3" src="assets/icons/01.png" alt=""
-                                aria-hidden="true">
-                            <h4 class="text-lg font-bold text-step-text mb-1">Прийом</h4>
+                                width="56" height="56" loading="lazy" decoding="async">
+                            <h3 class="text-lg font-bold text-step-text mb-1">Прийом</h3>
                             <p class="text-sm text-step-text-muted leading-relaxed m-0">Описуєте пристрій і проблему
                                 онлайн або в сервісі.</p>
                         </article>
@@ -217,8 +233,8 @@
                             <span
                                 class="process-step-number absolute top-4 right-4 w-7 h-7 rounded-full bg-accent text-white font-bold text-sm flex items-center justify-center">2</span>
                             <img class="w-14 h-14 object-contain mb-3" src="assets/icons/02.png" alt=""
-                                aria-hidden="true">
-                            <h4 class="text-lg font-bold text-step-text mb-1">Діагностика</h4>
+                                width="56" height="56" loading="lazy" decoding="async">
+                            <h3 class="text-lg font-bold text-step-text mb-1">Діагностика</h3>
                             <p class="text-sm text-step-text-muted leading-relaxed m-0">Майстер визначає несправність і
                                 потрібні роботи.</p>
                         </article>
@@ -229,8 +245,8 @@
                             <span
                                 class="process-step-number absolute top-4 right-4 w-7 h-7 rounded-full bg-accent text-white font-bold text-sm flex items-center justify-center">3</span>
                             <img class="w-14 h-14 object-contain mb-3" src="assets/icons/03.png" alt=""
-                                aria-hidden="true">
-                            <h4 class="text-lg font-bold text-step-text mb-1">Ремонт</h4>
+                                width="56" height="56" loading="lazy" decoding="async">
+                            <h3 class="text-lg font-bold text-step-text mb-1">Ремонт</h3>
                             <p class="text-sm text-step-text-muted leading-relaxed m-0">Погоджуєте ціну та термін онлайн
                                 до початку робіт.</p>
                         </article>
@@ -241,8 +257,8 @@
                             <span
                                 class="process-step-number absolute top-4 right-4 w-7 h-7 rounded-full bg-accent text-white font-bold text-sm flex items-center justify-center">4</span>
                             <img class="w-14 h-14 object-contain mb-3" src="assets/icons/04.png" alt=""
-                                aria-hidden="true">
-                            <h4 class="text-lg font-bold text-step-text mb-1">Видача</h4>
+                                width="56" height="56" loading="lazy" decoding="async">
+                            <h3 class="text-lg font-bold text-step-text mb-1">Видача</h3>
                             <p class="text-sm text-step-text-muted leading-relaxed m-0">Отримуєте перевірений пристрій і
                                 документи.</p>
                         </article>
@@ -250,14 +266,14 @@
                 </ol>
 
                 <!-- 4 картки переваг -->
-                <aside aria-labelledby="advantages-title" data-aos="fade-up" data-aos-delay="150">
+                <div aria-labelledby="advantages-title" data-aos="fade-up" data-aos-delay="150">
                     <h3 class="text-h2 font-bold text-text mb-4" id="advantages-title">Контроль на кожному кроці</h3>
                     <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-0 list-none">
                         <li>
                             <article
                                 class="card-lift relative p-5 rounded-card bg-step-surface text-step-text border border-step-border flex flex-col justify-start h-[220px]">
                                 <img class="w-14 h-14 object-contain mb-3" src="assets/icons/05.png" alt=""
-                                    aria-hidden="true">
+                                    width="56" height="56" loading="lazy" decoding="async">
                                 <h4 class="text-lg font-bold text-step-text mb-1">Прозора вартість</h4>
                                 <p class="text-sm text-step-text-muted leading-relaxed m-0">Перелік робіт і деталей — у
                                     погодженому кошторисі.</p>
@@ -267,7 +283,7 @@
                             <article
                                 class="card-lift relative p-5 rounded-card bg-step-surface text-step-text border border-step-border flex flex-col justify-start h-[220px]">
                                 <img class="w-14 h-14 object-contain mb-3" src="assets/icons/06.png" alt=""
-                                    aria-hidden="true">
+                                    width="56" height="56" loading="lazy" decoding="async">
                                 <h4 class="text-lg font-bold text-step-text mb-1">Статус без дзвінків</h4>
                                 <p class="text-sm text-step-text-muted leading-relaxed m-0">Номер квитанції — для
                                     перевірки етапу замовлення.</p>
@@ -277,7 +293,7 @@
                             <article
                                 class="card-lift relative p-5 rounded-card bg-step-surface text-step-text border border-step-border flex flex-col justify-start h-[220px]">
                                 <img class="w-14 h-14 object-contain mb-3" src="assets/icons/07.png" alt=""
-                                    aria-hidden="true">
+                                    width="56" height="56" loading="lazy" decoding="async">
                                 <h4 class="text-lg font-bold text-step-text mb-1">Гарантія 3–12 міс.</h4>
                                 <p class="text-sm text-step-text-muted leading-relaxed m-0">Покриття: погоджені роботи
                                     та деталі. Термін залежить від послуги.</p>
@@ -287,14 +303,14 @@
                             <article
                                 class="card-lift relative p-5 rounded-card bg-step-surface text-step-text border border-step-border flex flex-col justify-start h-[220px]">
                                 <img class="w-14 h-14 object-contain mb-3" src="assets/icons/08.png" alt=""
-                                    aria-hidden="true">
+                                    width="56" height="56" loading="lazy" decoding="async">
                                 <h4 class="text-lg font-bold text-step-text mb-1">Якість деталей</h4>
                                 <p class="text-sm text-step-text-muted leading-relaxed m-0">Оригінальні деталі та
                                     прозоре відкрите ціноутворення.</p>
                             </article>
                         </li>
                     </ul>
-                </aside>
+                </div>
             </div>
         </section>
 
@@ -388,10 +404,10 @@
                                 </div>
                                 <div>
                                     <p class="text-lg font-bold text-accent-text mb-3">890 грн</p>
-                                    <button type="button" onclick="location.href='shop.html'"
-                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors">
-                                        Переглянути товар
-                                    </button>
+                                    <a href="shop.html"
+                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors no-underline inline-flex items-center justify-center">
+                                        Переглянути товар <span class="sr-only"> — Чохол Silicone Case iPhone 14 Pro</span>
+                                    </a>
                                 </div>
                             </article>
                         </div>
@@ -409,10 +425,10 @@
                                 </div>
                                 <div>
                                     <p class="text-lg font-bold text-accent-text mb-3">1 450 грн</p>
-                                    <button type="button" onclick="location.href='shop.html'"
-                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors">
-                                        Переглянути товар
-                                    </button>
+                                    <a href="shop.html"
+                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors no-underline inline-flex items-center justify-center">
+                                        Переглянути товар <span class="sr-only"> — Зарядний пристрій GaN 65W</span>
+                                    </a>
                                 </div>
                             </article>
                         </div>
@@ -430,10 +446,10 @@
                                 </div>
                                 <div>
                                     <p class="text-lg font-bold text-accent-text mb-3">Ціна: — ₴</p>
-                                    <button type="button" onclick="location.href='shop.html'"
-                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors">
-                                        Переглянути товар
-                                    </button>
+                                    <a href="shop.html"
+                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors no-underline inline-flex items-center justify-center">
+                                        Переглянути товар <span class="sr-only"> — Смартфон A</span>
+                                    </a>
                                 </div>
                             </article>
                         </div>
@@ -451,10 +467,10 @@
                                 </div>
                                 <div>
                                     <p class="text-lg font-bold text-accent-text mb-3">Ціна: — ₴</p>
-                                    <button type="button" onclick="location.href='shop.html'"
-                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors">
-                                        Переглянути товар
-                                    </button>
+                                    <a href="shop.html"
+                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors no-underline inline-flex items-center justify-center">
+                                        Переглянути товар <span class="sr-only"> — Ноутбук B</span>
+                                    </a>
                                 </div>
                             </article>
                         </div>
@@ -472,10 +488,10 @@
                                 </div>
                                 <div>
                                     <p class="text-lg font-bold text-accent-text mb-3">Ціна: — ₴</p>
-                                    <button type="button" onclick="location.href='shop.html'"
-                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors">
-                                        Переглянути товар
-                                    </button>
+                                    <a href="shop.html"
+                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors no-underline inline-flex items-center justify-center">
+                                        Переглянути товар <span class="sr-only"> — Навушники C</span>
+                                    </a>
                                 </div>
                             </article>
                         </div>
@@ -493,10 +509,10 @@
                                 </div>
                                 <div>
                                     <p class="text-lg font-bold text-accent-text mb-3">Ціна: — ₴</p>
-                                    <button type="button" onclick="location.href='shop.html'"
-                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors">
-                                        Переглянути товар
-                                    </button>
+                                    <a href="shop.html"
+                                        class="button h-10 w-full rounded-control bg-surface-raised border border-border text-sm font-semibold text-text hover:border-accent-text transition-colors no-underline inline-flex items-center justify-center">
+                                        Переглянути товар <span class="sr-only"> — Смарт-годинник D</span>
+                                    </a>
                                 </div>
                             </article>
                         </div>
@@ -532,35 +548,35 @@
                 <form
                     class="p-6 sm:p-7 rounded-card bg-surface border border-border grid grid-cols-1 sm:grid-cols-2 gap-5"
                     novalidate data-aos="fade-left">
+                    <p class="sm:col-span-2 text-xs text-text-muted m-0 mb-1">* Позначені поля є обов’язковими для заповнення</p>
                     <div>
-                        <label for="request-type" class="block text-sm font-medium text-text mb-2">Тип звернення
-                            *</label>
-                        <select id="request-type" name="request-type" required class="field">
+                        <label for="request-type" class="block text-sm font-medium text-text mb-2">Тип звернення <span aria-hidden="true">*</span><span class="sr-only"> (обов’язкове поле)</span></label>
+                        <select id="request-type" name="request-type" required aria-describedby="request-type-hint" class="field">
                             <option value="">Оберіть тип звернення</option>
                             <option value="repair">Консультація щодо ремонту</option>
                             <option value="shop">Питання щодо товару</option>
                             <option value="other">Інше</option>
                         </select>
-                        <small class="block mt-1 text-sm text-text-muted">Ремонт / Купівля / Гарантія / Інше</small>
+                        <small id="request-type-hint" class="block mt-1 text-sm text-text-muted">Ремонт / Купівля / Гарантія / Інше</small>
                     </div>
                     <div>
-                        <label for="email" class="block text-sm font-medium text-text mb-2">Електронна пошта *</label>
+                        <label for="email" class="block text-sm font-medium text-text mb-2">Електронна пошта <span aria-hidden="true">*</span><span class="sr-only"> (обов’язкове поле)</span></label>
                         <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
                             autocapitalize="none" spellcheck="false" placeholder="name@example.com" required
-                            class="field">
-                        <small class="block mt-1 text-sm text-text-muted">Вкажіть вашу електронну пошту</small>
+                            aria-describedby="email-hint" class="field">
+                        <small id="email-hint" class="block mt-1 text-sm text-text-muted">Вкажіть вашу електронну пошту</small>
                     </div>
                     <div>
                         <label for="name" class="block text-sm font-medium text-text mb-2">Ім’я</label>
                         <input id="name" name="name" autocomplete="name" placeholder="Ваше ім’я" class="field">
                     </div>
                     <div>
-                        <label for="phone" class="block text-sm font-medium text-text mb-2">Телефон *</label>
+                        <label for="phone" class="block text-sm font-medium text-text mb-2">Телефон <span aria-hidden="true">*</span><span class="sr-only"> (обов’язкове поле)</span></label>
                         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
                             placeholder="+380 __ ___ __ __" required
                             pattern="^(?:\+380[\s\(\)\-]*(\d[\s\(\)\-]*){9}|0[\s\(\)\-]*(\d[\s\(\)\-]*){9})$"
-                            title="Введіть номер повністю: 0XXXXXXXXX або +380XXXXXXXXX." class="field">
-                        <small class="block mt-1 text-sm text-text-muted">Формат: (+380)XXXXXXXXX </small>
+                            title="Введіть номер повністю: 0XXXXXXXXX або +380XXXXXXXXX." aria-describedby="phone-hint" class="field">
+                        <small id="phone-hint" class="block mt-1 text-sm text-text-muted">Формат: (+380)XXXXXXXXX </small>
                     </div>
                     <!-- Пастка для ботів: людина цього поля не бачить і не заповнює -->
                     <div class="hidden" aria-hidden="true">
@@ -577,7 +593,7 @@
                         <label class="flex items-center gap-2 cursor-pointer text-sm text-text-muted">
                             <input type="checkbox" id="consent" name="consent" required
                                 class="w-4 h-4 accent-accent rounded">
-                            <span>Погоджуюся з обробкою персональних даних</span>
+                            <span>Погоджуюся з обробкою персональних даних <span aria-hidden="true">*</span></span>
                         </label>
                         <button
                             class="button--primary button h-11 w-full px-6 rounded-control bg-accent hover:bg-accent-hover text-white font-semibold text-sm transition-colors shrink-0 sm:w-auto"
@@ -593,8 +609,8 @@
 
     <div id="site-footer"></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
     <script src="js/layout.js" defer></script>
     <script src="js/common.js" defer></script>
     <script src="js/session-badge.js" defer></script>

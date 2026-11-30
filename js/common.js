@@ -78,30 +78,6 @@
     return field.validity.valid ? '' : getErrorMessage(field);
   }
 
-  function validateRequestType(field) {
-    return validateField(field);
-  }
-
-  function validateName(field) {
-    return validateField(field);
-  }
-
-  function validateEmail(field) {
-    return validateField(field);
-  }
-
-  function validatePhone(field) {
-    return validateField(field);
-  }
-
-  function validateMessage(field) {
-    return validateField(field);
-  }
-
-  function validateAgreement(field) {
-    return validateField(field);
-  }
-
   document.addEventListener('invalid', function (event) {
     var field = event.target;
     if (!(field instanceof Element) || !field.matches(fieldSelector)) return;
@@ -139,12 +115,12 @@
   });
 
   var validations = [
-    { field: contactForm.querySelector('[name="request-type"]'), validate: validateRequestType },
-    { field: contactForm.querySelector('[name="name"]'), validate: validateName },
-    { field: contactForm.querySelector('[name="email"]'), validate: validateEmail },
-    { field: contactForm.querySelector('[name="phone"]'), validate: validatePhone },
-    { field: contactForm.querySelector('[name="message"]'), validate: validateMessage },
-    { field: contactForm.querySelector('[name="consent"]'), validate: validateAgreement }
+    { field: contactForm.querySelector('[name="request-type"]'), validate: validateField },
+    { field: contactForm.querySelector('[name="name"]'), validate: validateField },
+    { field: contactForm.querySelector('[name="email"]'), validate: validateField },
+    { field: contactForm.querySelector('[name="phone"]'), validate: validateField },
+    { field: contactForm.querySelector('[name="message"]'), validate: validateField },
+    { field: contactForm.querySelector('[name="consent"]'), validate: validateField }
   ];
 
   contactForm.addEventListener('submit', function (event) {
@@ -216,18 +192,13 @@
     root.setAttribute('data-theme', theme);
     var icon = btn.querySelector('i');
     if (icon) icon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
-    btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-    btn.setAttribute('aria-label', theme === 'dark' ? 'Увімкнути світлу тему' : 'Увімкнути темну тему');
+    btn.removeAttribute('aria-pressed');
+    btn.setAttribute('aria-label', theme === 'dark' ? 'Перемкнути на світлу тему' : 'Перемкнути на темну тему');
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a1020' : '#f2f5fa');
   }
 
   var savedTheme = root.getAttribute('data-theme') || 'dark';
-  try {
-    savedTheme = localStorage.getItem('theme') || savedTheme;
-  } catch (error) {
-    console.warn('Theme preference could not be read.', error);
-  }
   apply(savedTheme);
 
   btn.addEventListener('click', function () {
@@ -288,9 +259,28 @@
   });
 
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    if (toggle.getAttribute('aria-expanded') !== 'true') return;
+
+    if (event.key === 'Escape') {
       closeMenu();
       toggle.focus();
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      var links = Array.from(navigation.querySelectorAll('a[href], button:not(:disabled)'));
+      var focusable = [toggle].concat(links);
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -305,26 +295,41 @@
 
 // ---------- 3. Динаміка карток для мобільних пристроїв (Touch Tactile Dynamics) ----------
 (function () {
-  document.querySelectorAll('.card-lift, .step-card-hover, .button, .product-item').forEach(function (el) {
-    el.addEventListener('touchstart', function () {
-      el.classList.add('is-touch-active');
-    }, { passive: true });
+  var touchTargetSelector = '.card-lift, .step-card-hover, .button, .product-item';
+  var activeTouchEl = null;
+  var touchTimer = null;
 
-    el.addEventListener('touchend', function () {
-      setTimeout(function () {
-        el.classList.remove('is-touch-active');
-      }, 250);
-    }, { passive: true });
+  document.addEventListener('touchstart', function (event) {
+    var el = event.target.closest(touchTargetSelector);
+    if (!el) return;
+    if (activeTouchEl && activeTouchEl !== el) {
+      activeTouchEl.classList.remove('is-touch-active');
+    }
+    activeTouchEl = el;
+    el.classList.add('is-touch-active');
+  }, { passive: true });
 
-    el.addEventListener('touchcancel', function () {
+  document.addEventListener('touchend', function () {
+    if (!activeTouchEl) return;
+    var el = activeTouchEl;
+    clearTimeout(touchTimer);
+    touchTimer = setTimeout(function () {
       el.classList.remove('is-touch-active');
-    }, { passive: true });
-  });
+    }, 250);
+    activeTouchEl = null;
+  }, { passive: true });
+
+  document.addEventListener('touchcancel', function () {
+    if (activeTouchEl) {
+      activeTouchEl.classList.remove('is-touch-active');
+      activeTouchEl = null;
+    }
+  }, { passive: true });
 })();
 
 // ---------- 4. Поява карток при прокручуванні ----------
 (function () {
-  var revealItems = document.querySelectorAll('.card-lift');
+  var revealItems = document.querySelectorAll('.card-lift:not([data-aos])');
   if (!revealItems.length) return;
 
   revealItems.forEach(function (item, index) {

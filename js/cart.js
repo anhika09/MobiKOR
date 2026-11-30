@@ -37,36 +37,13 @@
     }
   }
  
-  // Кнопка «Оформити замовлення» в кошику.
-  // Якщо в розмітці кошика вже є кнопка оформлення (з layout.js) — використовуємо її,
-  // а не додаємо другу. Нову кнопку створюємо лише коли такої немає.
+  // Кнопка «Оформити замовлення» в кошику
   var checkoutBtn = null;
-  function findExistingCheckout() {
-    var scope = panel || drawer;
-    if (!scope) return null;
-    var candidates = scope.querySelectorAll('a, button');
-    for (var i = 0; i < candidates.length; i++) {
-      if (/оформ/i.test(candidates[i].textContent || '')) return candidates[i];
-    }
-    return null;
-  }
   function ensureCheckoutButton() {
     if (checkoutBtn) return;
-    var existing = findExistingCheckout();
-    if (existing) {
-      // Копія без старих обробників (стара кнопка могла показувати alert або нічого не робити)
-      var fresh = existing.cloneNode(true);
-      existing.replaceWith(fresh);
-      fresh.id = 'cart-checkout-btn';
-      if (fresh.tagName === 'A') {
-        fresh.setAttribute('href', 'checkout.html');
-      } else {
-        fresh.type = 'button';
-        fresh.addEventListener('click', function () { window.location.href = 'checkout.html'; });
-      }
-      checkoutBtn = fresh;
-      return;
-    }
+    checkoutBtn = document.getElementById('cart-checkout-btn');
+    if (checkoutBtn) return;
+
     if (!totalEl || !totalEl.parentElement) return;
     checkoutBtn = document.createElement('a');
     checkoutBtn.id = 'cart-checkout-btn';
@@ -162,6 +139,7 @@
     document.body.style.overflow = 'hidden';
     drawer.classList.remove('hidden');
     drawer.setAttribute('aria-hidden', 'false');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
     window.requestAnimationFrame(function () { drawer.classList.add('is-open'); });
     if (closeBtn) closeBtn.focus();
   }
@@ -170,6 +148,7 @@
     if (!drawer || drawer.classList.contains('hidden')) return;
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = previousOverflow;
     closeTimer = window.setTimeout(function () {
       drawer.classList.add('hidden');
