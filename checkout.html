@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="uk" data-theme="dark">
- 
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Оформлення замовлення в магазині MobiKOR: доставка Новою Поштою або самовивіз у Калинівці.">
+    <meta name="description"
+        content="Оформлення замовлення в магазині MobiKOR: доставка Новою Поштою або самовивіз у Калинівці.">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#0a1020">
     <script>
@@ -22,14 +23,14 @@
     <link rel="manifest" href="assets/site.webmanifest">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/tailwind-config.js"></script>
- 
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
- 
+
 <body class="bg-page text-text min-h-dvh" data-page="shop">
     <div id="site-header"></div>
- 
+
     <main class="site-section" id="main">
         <nav class="text-sm text-text-muted mb-4" aria-label="Хлібні крихти">
             <ol class="flex flex-wrap items-center gap-1.5 p-0 list-none m-0">
@@ -40,79 +41,98 @@
                 <li class="text-text font-medium" aria-current="page">Оформлення замовлення</li>
             </ol>
         </nav>
- 
+
         <h1 class="text-h1 font-bold tracking-tight text-text mb-6">Оформлення замовлення</h1>
- 
-        <div id="checkout-status" class="p-12 text-center rounded-2xl border border-border bg-surface" role="status" aria-live="polite">
+
+        <div id="checkout-status" class="p-12 text-center rounded-2xl border border-border bg-surface" role="status"
+            aria-live="polite">
             <p class="text-sm text-text-muted m-0" id="checkout-status-text">Перевіряємо кошик і вхід до акаунту…</p>
-            <a href="shop.html" id="checkout-status-link" class="hidden button button--primary text-sm mt-4 no-underline">До магазину</a>
+            <a href="shop.html" id="checkout-status-link"
+                class="hidden button button--primary text-sm mt-4 no-underline">До магазину</a>
         </div>
- 
+
         <div id="checkout-view" class="hidden grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 items-start">
-            <form id="checkout-form" class="lg:col-span-3 p-6 sm:p-7 rounded-2xl border border-border bg-surface space-y-5" novalidate>
+            <form id="checkout-form"
+                class="lg:col-span-3 p-6 sm:p-7 rounded-2xl border border-border bg-surface space-y-5" novalidate>
                 <h2 class="text-h3 font-bold text-text m-0">Контактні дані</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="co-name" class="block text-sm font-medium text-text mb-2">Ім’я та прізвище *</label>
-                        <input id="co-name" name="name" autocomplete="name" required minlength="2" maxlength="100" class="field">
+                        <input id="co-name" name="name" autocomplete="name" required minlength="2" maxlength="100"
+                            class="field">
                     </div>
                     <div>
                         <label for="co-phone" class="block text-sm font-medium text-text mb-2">Телефон *</label>
-                        <input id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required class="field">
+                        <input id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                            placeholder="+380 __ ___ __ __" required class="field">
                     </div>
                 </div>
- 
+
                 <fieldset class="border-0 p-0 m-0">
                     <legend class="text-h3 font-bold text-text mb-3">Доставка</legend>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <label class="flex items-start gap-3 p-4 rounded-xl border border-border bg-surface-raised cursor-pointer has-[:checked]:border-accent-text">
-                            <input type="radio" name="delivery" value="pickup" checked class="mt-1 accent-accent shrink-0 !w-5 !h-5 !min-w-0 !min-h-0 !p-0">
-                            <span><span class="block font-semibold text-text">Самовивіз</span><span class="block text-sm text-text-muted">Сервісний центр у Калинівці, безкоштовно</span></span>
+                        <label
+                            class="flex items-start gap-3 p-4 rounded-xl border border-border bg-surface-raised cursor-pointer has-[:checked]:border-accent-text">
+                            <input type="radio" name="delivery" value="pickup" checked
+                                class="mt-1 accent-accent shrink-0 !w-5 !h-5 !min-w-0 !min-h-0 !p-0">
+                            <span><span class="block font-semibold text-text">Самовивіз</span><span
+                                    class="block text-sm text-text-muted">Сервісний центр у Калинівці,
+                                    безкоштовно</span></span>
                         </label>
-                        <label class="flex items-start gap-3 p-4 rounded-xl border border-border bg-surface-raised cursor-pointer has-[:checked]:border-accent-text">
-                            <input type="radio" name="delivery" value="nova_poshta" class="mt-1 accent-accent shrink-0 !w-5 !h-5 !min-w-0 !min-h-0 !p-0">
-                            <span><span class="block font-semibold text-text">Нова Пошта</span><span class="block text-sm text-text-muted">За тарифами перевізника</span></span>
+                        <label
+                            class="flex items-start gap-3 p-4 rounded-xl border border-border bg-surface-raised cursor-pointer has-[:checked]:border-accent-text">
+                            <input type="radio" name="delivery" value="nova_poshta"
+                                class="mt-1 accent-accent shrink-0 !w-5 !h-5 !min-w-0 !min-h-0 !p-0">
+                            <span><span class="block font-semibold text-text">Нова Пошта</span><span
+                                    class="block text-sm text-text-muted">За тарифами перевізника</span></span>
                         </label>
                     </div>
                     <div id="np-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                         <div>
                             <label for="co-city" class="block text-sm font-medium text-text mb-2">Місто *</label>
-                            <input id="co-city" name="np_city" autocomplete="address-level2" maxlength="80" placeholder="Вінниця" class="field">
+                            <input id="co-city" name="np_city" autocomplete="address-level2" maxlength="80"
+                                placeholder="Вінниця" class="field">
                         </div>
                         <div>
-                            <label for="co-branch" class="block text-sm font-medium text-text mb-2">Відділення або поштомат *</label>
-                            <input id="co-branch" name="np_branch" maxlength="120" placeholder="Відділення №5" class="field">
+                            <label for="co-branch" class="block text-sm font-medium text-text mb-2">Відділення або
+                                поштомат *</label>
+                            <input id="co-branch" name="np_branch" maxlength="120" placeholder="Відділення №5"
+                                class="field">
                         </div>
                     </div>
                 </fieldset>
- 
+
                 <div>
-                    <label for="co-comment" class="block text-sm font-medium text-text mb-2">Коментар до замовлення</label>
-                    <textarea id="co-comment" name="comment" maxlength="500" rows="3" class="field" placeholder="Наприклад, зручний час для дзвінка"></textarea>
+                    <label for="co-comment" class="block text-sm font-medium text-text mb-2">Коментар до
+                        замовлення</label>
+                    <textarea id="co-comment" name="comment" maxlength="500" rows="3" class="field"
+                        placeholder="Наприклад, зручний час для дзвінка"></textarea>
                 </div>
- 
+
                 <p id="checkout-message" class="hidden text-sm rounded-lg border p-3 m-0" role="alert"></p>
- 
+
                 <button type="submit" class="button button--primary w-full py-3 text-base">
                     <i class="bi bi-bag-check" aria-hidden="true"></i> Підтвердити замовлення
                 </button>
                 <p class="text-xs text-text-muted m-0">Оплата при отриманні. Менеджер зателефонує для підтвердження.</p>
             </form>
- 
-            <aside class="lg:col-span-2 p-6 rounded-2xl border border-border bg-surface lg:sticky lg:top-24" aria-labelledby="summary-title">
+
+            <aside class="lg:col-span-2 p-6 rounded-2xl border border-border bg-surface lg:sticky lg:top-24"
+                aria-labelledby="summary-title">
                 <h2 class="text-h3 font-bold text-text mb-4" id="summary-title">Ваше замовлення</h2>
                 <ul id="checkout-items" class="list-none p-0 m-0 space-y-3"></ul>
                 <div class="flex items-baseline justify-between pt-4 mt-4 border-t border-border">
                     <span class="text-text-muted">Разом</span>
                     <span class="text-2xl font-extrabold text-accent-text" id="checkout-total">0 ₴</span>
                 </div>
-                <p class="text-xs text-text-muted mt-2 mb-0">Остаточну суму перераховує сервер за актуальними цінами.</p>
+                <p class="text-xs text-text-muted mt-2 mb-0">Остаточну суму перераховує сервер за актуальними цінами.
+                </p>
             </aside>
         </div>
     </main>
- 
+
     <div id="site-footer"></div>
- 
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" defer></script>
     <script src="js/layout.js" defer></script>
     <script src="js/common.js" defer></script>
@@ -122,6 +142,5 @@
     <script src="js/cart.js" defer></script>
     <script src="js/checkout.js" defer></script>
 </body>
- 
+
 </html>
- 

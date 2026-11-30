@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Каталог оригінальних гаджетів і аксесуарів із гарантією до 12 місяців. Доставка Новою Поштою та самовивіз у Калинівці.">
+    <meta name="description"
+        content="Каталог оригінальних гаджетів і аксесуарів із гарантією до 12 місяців. Доставка Новою Поштою та самовивіз у Калинівці.">
     <meta name="theme-color" content="#0a1020">
     <script>
         try {
@@ -21,7 +22,7 @@
     <link rel="manifest" href="assets/site.webmanifest">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/tailwind-config.js"></script>
-    
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="style.css">
@@ -45,17 +46,23 @@
         <!-- Page Header -->
         <header class="mb-6">
             <h1 class="text-h1 font-bold tracking-tight text-text mb-2">Каталог оригінальних гаджетів та аксесуарів</h1>
-            <p class="text-base text-text-muted max-w-3xl leading-relaxed m-0">Перевірена техніка, оригінальні чохли та зарядні пристрої з офіційною гарантією до 12 місяців. Швидка відправка по Україні Новою Поштою.</p>
+            <p class="text-base text-text-muted max-w-3xl leading-relaxed m-0">Перевірена техніка, оригінальні чохли та
+                зарядні пристрої з офіційною гарантією до 12 місяців. Швидка відправка по Україні Новою Поштою.</p>
         </header>
 
         <!-- Пошуковий рядок -->
         <section class="mb-6" aria-label="Пошуковий рядок">
-            <div class="relative flex flex-col sm:flex-row gap-2.5 p-3 rounded-2xl border border-border bg-surface shadow-md">
+            <div
+                class="relative flex flex-col sm:flex-row gap-2.5 p-3 rounded-2xl border border-border bg-surface shadow-md">
                 <div class="relative flex-grow">
-                    <i class="bi bi-search absolute left-4 top-1/2 -translate-y-1/2 text-text-muted text-base" aria-hidden="true"></i>
-                    <input id="catalog-search" type="search" placeholder="Я шукаю... (наприклад, чохол iPhone 14, GaN зарядка, навушники)" class="field" autocomplete="off">
+                    <i class="bi bi-search absolute left-4 top-1/2 -translate-y-1/2 text-text-muted text-base"
+                        aria-hidden="true"></i>
+                    <input id="catalog-search" type="search"
+                        placeholder="Я шукаю... (наприклад, чохол iPhone 14, GaN зарядка, навушники)" class="field"
+                        autocomplete="off">
                 </div>
-                <button type="button" id="btn-search-trigger" class="button button--primary px-6 py-2.5 text-sm font-semibold rounded-xl shrink-0">
+                <button type="button" id="btn-search-trigger"
+                    class="button button--primary px-6 py-2.5 text-sm font-semibold rounded-xl shrink-0">
                     Знайти <i class="bi bi-arrow-right" aria-hidden="true"></i>
                 </button>
             </div>
@@ -64,85 +71,115 @@
         <!-- Швидкі теги категорій (Pills): адаптовані під мобільну версію через Grid -->
         <section class="mb-8" aria-label="Швидкі категорії">
             <div class="grid grid-cols-2 sm:grid-cols-3 md:flex md:flex-wrap md:items-center gap-2.5">
-                <button type="button" class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-semibold border border-accent bg-accent/15 text-accent-text transition justify-center text-center" data-tag="all">Усі товари</button>
-                <button type="button" class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text hover:border-accent-text transition justify-center text-center" data-tag="smartphone">Смартфони</button>
-                <button type="button" class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text hover:border-accent-text transition justify-center text-center" data-tag="chargers">Зарядні пристрої</button>
-                <button type="button" class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text hover:border-accent-text transition justify-center text-center" data-tag="cases">Чохли та захист</button>
-                <button type="button" class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text hover:border-accent-text transition justify-center text-center" data-tag="audio">Аудіотехніка</button>
-                <button type="button" class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text hover:border-accent-text transition justify-center text-center" data-tag="wearable">Смарт-годинники</button>
+                <button type="button"
+                    class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-semibold border border-accent bg-accent/15 text-accent-text transition justify-center text-center"
+                    data-tag="all">Усі товари</button>
+                <button type="button"
+                    class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text hover:border-accent-text transition justify-center text-center"
+                    data-tag="smartphone">Смартфони</button>
+                <button type="button"
+                    class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text hover:border-accent-text transition justify-center text-center"
+                    data-tag="chargers">Зарядні пристрої</button>
+                <button type="button"
+                    class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text hover:border-accent-text transition justify-center text-center"
+                    data-tag="cases">Чохли та захист</button>
+                <button type="button"
+                    class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text hover:border-accent-text transition justify-center text-center"
+                    data-tag="audio">Аудіотехніка</button>
+                <button type="button"
+                    class="button tag-pill w-full md:w-auto px-4 py-2.5 rounded-xl text-sm font-medium border border-border bg-surface text-text hover:border-accent-text transition justify-center text-center"
+                    data-tag="wearable">Смарт-годинники</button>
             </div>
         </section>
 
         <!-- Промо-карусель магазину (Swiper.js) -->
         <section class="mb-8" aria-label="Спеціальні пропозиції" data-aos="fade-up" data-aos-delay="200">
-            <div class="swiper shop-promo-swiper rounded-2xl border border-border overflow-hidden shadow-lg relative bg-surface">
+            <div
+                class="swiper shop-promo-swiper rounded-2xl border border-border overflow-hidden shadow-lg relative bg-surface">
                 <div class="swiper-wrapper">
                     <!-- Слайд 1: Чохли -->
-                    <div class="swiper-slide w-full h-full p-6 sm:p-8 bg-gradient-to-r from-accent/25 via-accent/15 to-accent/10 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div
+                        class="swiper-slide w-full h-full p-6 sm:p-8 bg-gradient-to-r from-accent/25 via-accent/15 to-accent/10 flex flex-col md:flex-row items-center justify-between gap-6">
                         <div class="max-w-xl text-center md:text-left">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 text-accent-text text-xs font-bold uppercase tracking-wider mb-3">
+                            <span
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 text-accent-text text-xs font-bold uppercase tracking-wider mb-3">
                                 <i class="bi bi-tag-fill" aria-hidden="true"></i> Акція тижня
                             </span>
                             <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-text mb-2">
                                 Знижки до -20% на чохли та захисне скло
                             </h2>
                             <p class="text-sm sm:text-base text-text-muted mb-4 leading-relaxed">
-                                Оригінальні аксесуари Silicone Case з підтримкою MagSafe для надійного захисту вашого iPhone.
+                                Оригінальні аксесуари Silicone Case з підтримкою MagSafe для надійного захисту вашого
+                                iPhone.
                             </p>
-                            <button type="button" onclick="document.querySelector('[data-tag=\'cases\']')?.click()" class="button button--primary px-6 py-2.5 text-sm font-semibold rounded-xl inline-flex items-center gap-2">
+                            <button type="button" onclick="document.querySelector('[data-tag=\'cases\']')?.click()"
+                                class="button button--primary px-6 py-2.5 text-sm font-semibold rounded-xl inline-flex items-center gap-2">
                                 Обрати чохол <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             </button>
                         </div>
-                        <div class="flex-none w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-accent-text/10 border border-accent-text/30 flex items-center justify-center text-5xl sm:text-6xl text-accent-text">
+                        <div
+                            class="flex-none w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-accent-text/10 border border-accent-text/30 flex items-center justify-center text-5xl sm:text-6xl text-accent-text">
                             <i class="bi bi-phone-flip" aria-hidden="true"></i>
                         </div>
                     </div>
 
                     <!-- Слайд 2: Зарядні пристрої (суцільний зелений градієнт на все вікно) -->
-                    <div class="swiper-slide w-full h-full p-6 sm:p-8 bg-gradient-to-r from-success/25 via-success/15 to-success/10 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div
+                        class="swiper-slide w-full h-full p-6 sm:p-8 bg-gradient-to-r from-success/25 via-success/15 to-success/10 flex flex-col md:flex-row items-center justify-between gap-6">
                         <div class="max-w-xl text-center md:text-left">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/20 text-success text-xs font-bold uppercase tracking-wider mb-3">
+                            <span
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/20 text-success text-xs font-bold uppercase tracking-wider mb-3">
                                 <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Топ продажів
                             </span>
                             <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-text mb-2">
                                 Швидкі зарядні блоки GaN 65W
                             </h2>
                             <p class="text-sm sm:text-base text-text-muted mb-4 leading-relaxed">
-                                Компактні енергоефективні блоки Baseus та Anker для зарядки смартфона, планшета та ноутбука одночасно.
+                                Компактні енергоефективні блоки Baseus та Anker для зарядки смартфона, планшета та
+                                ноутбука одночасно.
                             </p>
-                            <button type="button" onclick="document.querySelector('[data-tag=\'chargers\']')?.click()" class="button button--primary px-6 py-2.5 text-sm font-semibold rounded-xl inline-flex items-center gap-2">
+                            <button type="button" onclick="document.querySelector('[data-tag=\'chargers\']')?.click()"
+                                class="button button--primary px-6 py-2.5 text-sm font-semibold rounded-xl inline-flex items-center gap-2">
                                 Обрати зарядку <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             </button>
                         </div>
-                        <div class="flex-none w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-success/10 border border-success/30 flex items-center justify-center text-5xl sm:text-6xl text-success">
+                        <div
+                            class="flex-none w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-success/10 border border-success/30 flex items-center justify-center text-5xl sm:text-6xl text-success">
                             <i class="bi bi-lightning-charge" aria-hidden="true"></i>
                         </div>
                     </div>
 
                     <!-- Слайд 3: Аудіотехніка -->
-                    <div class="swiper-slide w-full h-full p-6 sm:p-8 bg-gradient-to-r from-blue-500/25 via-blue-500/15 to-blue-500/10 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div
+                        class="swiper-slide w-full h-full p-6 sm:p-8 bg-gradient-to-r from-blue-500/25 via-blue-500/15 to-blue-500/10 flex flex-col md:flex-row items-center justify-between gap-6">
                         <div class="max-w-xl text-center md:text-left">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-wider mb-3">
+                            <span
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-wider mb-3">
                                 <i class="bi bi-star-fill" aria-hidden="true"></i> Преміум якість
                             </span>
                             <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-text mb-2">
                                 Оригінальні навушники AirPods та акустика
                             </h2>
                             <p class="text-sm sm:text-base text-text-muted mb-4 leading-relaxed">
-                                Чистий звук, просторове аудіо та офіційна гарантія 12 місяців від сервісного центру MobiKOR.
+                                Чистий звук, просторове аудіо та офіційна гарантія 12 місяців від сервісного центру
+                                MobiKOR.
                             </p>
-                            <button type="button" onclick="document.querySelector('[data-tag=\'audio\']')?.click()" class="button button--primary px-6 py-2.5 text-sm font-semibold rounded-xl inline-flex items-center gap-2">
+                            <button type="button" onclick="document.querySelector('[data-tag=\'audio\']')?.click()"
+                                class="button button--primary px-6 py-2.5 text-sm font-semibold rounded-xl inline-flex items-center gap-2">
                                 Відкрити каталог аудіо <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             </button>
                         </div>
-                        <div class="flex-none w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-5xl sm:text-6xl text-blue-400">
+                        <div
+                            class="flex-none w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-5xl sm:text-6xl text-blue-400">
                             <i class="bi bi-headphones" aria-hidden="true"></i>
                         </div>
                     </div>
                 </div>
 
                 <!-- Пагінація промо-каруселі (у правому нижньому кутку) -->
-                <div class="shop-promo-pagination swiper-pagination !bottom-4 !right-6 !left-auto !top-auto !w-auto flex items-center justify-end gap-1.5 z-20"></div>
+                <div
+                    class="shop-promo-pagination swiper-pagination !bottom-4 !right-6 !left-auto !top-auto !w-auto flex items-center justify-end gap-1.5 z-20">
+                </div>
             </div>
         </section>
 
@@ -150,73 +187,82 @@
         <div class="grid grid-cols-1 gap-6 items-start lg:grid-cols-4 lg:gap-8" data-aos="fade-up" data-aos-delay="250">
             <!-- Сайдбар фільтрів -->
             <details id="catalog-filters" class="filter-details mb-6 lg:mb-0 lg:contents" open>
-                <summary class="button button--secondary mb-4 flex w-full justify-between lg:hidden">Фільтри <span class="filter-active-count rounded-full bg-accent px-2 py-0.5 text-xs text-white">0</span></summary>
-                <aside class="lg:col-span-1 p-5 rounded-2xl border border-border bg-surface space-y-6 lg:sticky lg:top-24" aria-label="Фільтри каталогу">
-                <div class="flex items-center justify-between pb-3 border-b border-border">
-                    <h2 class="text-h3 font-bold text-text flex items-center gap-2">
-                        <i class="bi bi-funnel text-accent-text" aria-hidden="true"></i> Фільтри
-                    </h2>
-                    <button type="button" id="btn-reset-filters" class="button text-sm text-accent-text hover:underline font-medium">Скинути всі</button>
-                </div>
+                <summary class="button button--secondary mb-4 flex w-full justify-between lg:hidden">Фільтри <span
+                        class="filter-active-count rounded-full bg-accent px-2 py-0.5 text-xs text-white">0</span>
+                </summary>
+                <aside
+                    class="lg:col-span-1 p-5 rounded-2xl border border-border bg-surface space-y-6 lg:sticky lg:top-24"
+                    aria-label="Фільтри каталогу">
+                    <div class="flex items-center justify-between pb-3 border-b border-border">
+                        <h2 class="text-h3 font-bold text-text flex items-center gap-2">
+                            <i class="bi bi-funnel text-accent-text" aria-hidden="true"></i> Фільтри
+                        </h2>
+                        <button type="button" id="btn-reset-filters"
+                            class="button text-sm text-accent-text hover:underline font-medium">Скинути всі</button>
+                    </div>
 
-                <!-- Фільтр 1: Ціна (діапазон + повзунок) -->
-                <div>
-                    <h3 class="text-h3 font-bold uppercase tracking-wider text-text-muted mb-3">Ціна (₴)</h3>
-                    <div class="grid grid-cols-2 gap-2 mb-3">
-                        <div>
-                            <span class="text-sm text-text-muted block mb-1">Від:</span>
-                            <input type="number" id="price-min" value="0" min="0" max="100000" class="field">
+                    <!-- Фільтр 1: Ціна (діапазон + повзунок) -->
+                    <div>
+                        <h3 class="text-h3 font-bold uppercase tracking-wider text-text-muted mb-3">Ціна (₴)</h3>
+                        <div class="grid grid-cols-2 gap-2 mb-3">
+                            <div>
+                                <span class="text-sm text-text-muted block mb-1">Від:</span>
+                                <input type="number" id="price-min" value="0" min="0" max="100000" class="field">
+                            </div>
+                            <div>
+                                <span class="text-sm text-text-muted block mb-1">До:</span>
+                                <input type="number" id="price-max" value="7000" min="0" max="100000" class="field">
+                            </div>
                         </div>
-                        <div>
-                            <span class="text-sm text-text-muted block mb-1">До:</span>
-                            <input type="number" id="price-max" value="7000" min="0" max="100000" class="field">
+                        <input type="range" id="price-range" min="500" max="15000" step="100" value="7000"
+                            class="w-full accent-accent cursor-pointer">
+                        <div class="flex justify-between items-center text-sm text-text-muted mt-1">
+                            <span>від 0 ₴</span>
+                            <span id="price-range-val" class="font-semibold text-accent-text">до 7 000 ₴</span>
+                        </div>
+                        <button type="button" id="btn-price-apply"
+                            class="button button--secondary w-full text-sm min-h-[34px] py-1.5 mt-3">
+                            Застосувати ціну
+                        </button>
+                    </div>
+
+                    <!-- Фільтр 2: Наявність -->
+                    <div class="pt-2 border-t border-border">
+                        <label class="flex items-center gap-2.5 cursor-pointer text-sm font-medium text-text">
+                            <input type="checkbox" id="stock-only" name="stock-only">
+                            <span>Тільки в наявності</span>
+                        </label>
+                    </div>
+
+                    <!-- Фільтр 3: Категорія -->
+                    <div class="pt-2 border-t border-border">
+                        <h3 class="text-h3 font-bold uppercase tracking-wider text-text-muted mb-3">Категорія</h3>
+                        <div class="space-y-2 text-sm" id="filter-cat-list">
+                            <!-- Категорії генеруються з БД -->
                         </div>
                     </div>
-                    <input type="range" id="price-range" min="500" max="15000" step="100" value="7000" class="w-full accent-accent cursor-pointer">
-                    <div class="flex justify-between items-center text-sm text-text-muted mt-1">
-                        <span>від 0 ₴</span>
-                        <span id="price-range-val" class="font-semibold text-accent-text">до 7 000 ₴</span>
-                    </div>
-                    <button type="button" id="btn-price-apply" class="button button--secondary w-full text-sm min-h-[34px] py-1.5 mt-3">
-                        Застосувати ціну
-                    </button>
-                </div>
 
-                <!-- Фільтр 2: Наявність -->
-                <div class="pt-2 border-t border-border">
-                    <label class="flex items-center gap-2.5 cursor-pointer text-sm font-medium text-text">
-                        <input type="checkbox" id="stock-only" name="stock-only">
-                        <span>Тільки в наявності</span>
-                    </label>
-                </div>
-
-                <!-- Фільтр 3: Категорія -->
-                <div class="pt-2 border-t border-border">
-                    <h3 class="text-h3 font-bold uppercase tracking-wider text-text-muted mb-3">Категорія</h3>
-                    <div class="space-y-2 text-sm" id="filter-cat-list">
-                        <!-- Категорії генеруються з БД -->
+                    <!-- Фільтр 4: Бренд -->
+                    <div class="pt-2 border-t border-border">
+                        <h3 class="text-h3 font-bold uppercase tracking-wider text-text-muted mb-3">Бренд</h3>
+                        <div class="space-y-2 text-sm" id="filter-brand-list">
+                            <!-- Бренди генеруються з БД -->
+                        </div>
                     </div>
-                </div>
-
-                <!-- Фільтр 4: Бренд -->
-                <div class="pt-2 border-t border-border">
-                    <h3 class="text-h3 font-bold uppercase tracking-wider text-text-muted mb-3">Бренд</h3>
-                    <div class="space-y-2 text-sm" id="filter-brand-list">
-                        <!-- Бренди генеруються з БД -->
-                    </div>
-                </div>
-            </aside>
+                </aside>
             </details>
 
             <!-- Основна панель товарів -->
             <div class="lg:col-span-3 space-y-6">
                 <!-- Панель керування сортуванням та лічильник -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-border bg-surface">
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-border bg-surface">
                     <div class="text-sm text-text-muted">
                         Знайдено товарів: <span id="product-count" class="font-bold text-text">6</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <label for="sort-select" class="block text-sm font-medium text-text mb-2 whitespace-nowrap">Сортувати:</label>
+                        <label for="sort-select"
+                            class="block text-sm font-medium text-text mb-2 whitespace-nowrap">Сортувати:</label>
                         <select id="sort-select" class="field min-w-[190px]">
                             <option value="pop">За популярністю</option>
                             <option value="price-asc">Від дешевих до дорогих</option>
@@ -227,9 +273,11 @@
                 </div>
 
                 <!-- Каталог товарів (Сітка карток однакового розміру з динамікою підйому) -->
-                <div id="products-catalog-list" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5" aria-live="polite">
-                     <!-- Картки товарів рендерить js/shop.js із таблиці product у Supabase -->
-                    <div class="sm:col-span-2 xl:col-span-3 p-12 text-center rounded-2xl border border-border bg-surface" role="status">
+                <div id="products-catalog-list" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"
+                    aria-live="polite">
+                    <!-- Картки товарів рендерить js/shop.js із таблиці product у Supabase -->
+                    <div class="sm:col-span-2 xl:col-span-3 p-12 text-center rounded-2xl border border-border bg-surface"
+                        role="status">
                         <p class="text-sm text-text-muted m-0">Завантажуємо товари…</p>
                     </div>
                 </div>
@@ -238,7 +286,8 @@
                 <div id="no-products" class="hidden p-12 text-center rounded-2xl border border-border bg-surface">
                     <i class="bi bi-search text-4xl text-text-muted block mb-3" aria-hidden="true"></i>
                     <h3 class="text-h3 font-bold text-text mb-1">Товарів за вашими параметрами не знайдено</h3>
-                    <p class="text-sm text-text-muted max-w-sm mx-auto mb-4">Спробуйте змінити критерії фільтрації або пошуковий запит.</p>
+                    <p class="text-sm text-text-muted max-w-sm mx-auto mb-4">Спробуйте змінити критерії фільтрації або
+                        пошуковий запит.</p>
                     <button type="button" id="btn-reset-empty" class="button button--secondary text-sm">
                         Скинути всі фільтри
                     </button>

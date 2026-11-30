@@ -1,15 +1,15 @@
 (function () {
   var page = document.body.dataset.page;
-  var headerHost = document.getElementById('site-header');
-  var footerHost = document.getElementById('site-footer');
+  var headerHost = document.getElementById("site-header");
+  var footerHost = document.getElementById("site-footer");
 
   if (headerHost) {
     var destinations = {
-      home: 'index.html#home',
-      about: 'index.html#about',
-      shop: 'shop.html',
-      repair: 'repair.html',
-      contacts: 'index.html#footer-contacts',
+      home: "index.html#home",
+      about: "index.html#about",
+      shop: "shop.html",
+      repair: "repair.html",
+      contacts: "index.html#footer-contacts",
     };
 
     headerHost.innerHTML = `
@@ -47,8 +47,9 @@
         </div>
       </header>`;
 
-    headerHost.querySelectorAll('[data-nav-page]').forEach(function (link) {
-      if (link.dataset.navPage === page) link.setAttribute('aria-current', 'page');
+    headerHost.querySelectorAll("[data-nav-page]").forEach(function (link) {
+      if (link.dataset.navPage === page)
+        link.setAttribute("aria-current", "page");
     });
   }
 
@@ -101,13 +102,14 @@
       </footer>`;
   }
 
-  var cartDrawer = document.createElement('div');
-  cartDrawer.id = 'cart-drawer';
-  cartDrawer.className = 'cart-drawer hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm justify-end';
-  cartDrawer.setAttribute('aria-labelledby', 'cart-title');
-  cartDrawer.setAttribute('aria-modal', 'true');
-  cartDrawer.setAttribute('aria-hidden', 'true');
-  cartDrawer.setAttribute('role', 'dialog');
+  var cartDrawer = document.createElement("div");
+  cartDrawer.id = "cart-drawer";
+  cartDrawer.className =
+    "cart-drawer hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm justify-end";
+  cartDrawer.setAttribute("aria-labelledby", "cart-title");
+  cartDrawer.setAttribute("aria-modal", "true");
+  cartDrawer.setAttribute("aria-hidden", "true");
+  cartDrawer.setAttribute("role", "dialog");
   cartDrawer.innerHTML = `
     <div id="cart-drawer-panel" class="cart-drawer-panel w-full sm:max-w-md bg-surface border-l border-border h-full flex flex-col p-6 pb-[env(safe-area-inset-bottom)] shadow-2xl" tabindex="-1">
       <div id="cart-live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>

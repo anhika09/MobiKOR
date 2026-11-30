@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="uk" data-theme="dark">
- 
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,11 +25,11 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
- 
+
 <body class="bg-page text-text min-h-dvh" data-page="account">
     <!-- Header: Логотип зліва, авторизація + зміна теми + бургер згруповані справа -->
     <div id="site-header"></div>
- 
+
     <main class="site-section" id="main">
         <nav class="text-sm text-text-muted mb-4" aria-label="Хлібні крихти">
             <ol class="flex items-center gap-1.5 p-0 list-none m-0">
@@ -38,71 +38,92 @@
                 <li class="text-text font-medium" aria-current="page">Особистий кабінет і трекер</li>
             </ol>
         </nav>
- 
+
         <header class="mb-8">
             <h1 class="text-h1 font-bold tracking-tight text-text mb-2.5">Особистий кабінет та онлайн-трекер</h1>
-            <p class="text-base text-text-muted max-w-3xl leading-relaxed m-0">Увійдіть у профіль для доступу до історії замовлень та узгодження кошторису, або швидко перевірте статус ремонту за номером квитанції.</p>
+            <p class="text-base text-text-muted max-w-3xl leading-relaxed m-0">Увійдіть у профіль для доступу до історії
+                замовлень та узгодження кошторису, або швидко перевірте статус ремонту за номером квитанції.</p>
         </header>
- 
+
         <!-- Повідомлення після оформлення замовлення / підтвердження email -->
-        <div id="account-flash" class="hidden mb-6 p-4 rounded-xl border border-success/40 bg-success/10 text-sm text-text" role="status"></div>
- 
+        <div id="account-flash"
+            class="hidden mb-6 p-4 rounded-xl border border-success/40 bg-success/10 text-sm text-text" role="status">
+        </div>
+
         <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8" aria-label="Авторизація та відстеження ремонту">
             <!-- Блок 1а: гість — вхід / реєстрація / відновлення пароля -->
-            <article id="auth-guest" class="card-lift p-6 sm:p-8 rounded-2xl border border-border bg-surface flex flex-col h-full">
+            <article id="auth-guest"
+                class="card-lift p-6 sm:p-8 rounded-2xl border border-border bg-surface flex flex-col h-full">
                 <div class="flex items-center gap-3.5 mb-5">
-                    <div class="w-11 h-11 rounded-xl bg-accent-text/15 border border-border text-accent-text flex items-center justify-center text-xl">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-accent-text/15 border border-border text-accent-text flex items-center justify-center text-xl">
                         <i class="bi bi-person-lock" aria-hidden="true"></i>
                     </div>
                     <div>
                         <h2 class="text-h3 font-bold text-text mb-0.5" id="auth-title">Вхід до кабінету</h2>
-                        <p class="text-sm text-text-muted m-0" id="auth-subtitle">Замовлення та ремонти в одному місці</p>
+                        <p class="text-sm text-text-muted m-0" id="auth-subtitle">Замовлення та ремонти в одному місці
+                        </p>
                     </div>
                 </div>
- 
+
                 <div class="grid grid-cols-2 gap-2 mb-5" role="tablist" aria-label="Вхід або реєстрація" id="auth-tabs">
-                    <button type="button" role="tab" id="tab-login" aria-controls="login-form" aria-selected="true" class="button button--primary text-sm py-2">Вхід</button>
-                    <button type="button" role="tab" id="tab-register" aria-controls="register-form" aria-selected="false" class="button button--secondary text-sm py-2">Реєстрація</button>
+                    <button type="button" role="tab" id="tab-login" aria-controls="login-form" aria-selected="true"
+                        class="button button--primary text-sm py-2">Вхід</button>
+                    <button type="button" role="tab" id="tab-register" aria-controls="register-form"
+                        aria-selected="false" class="button button--secondary text-sm py-2">Реєстрація</button>
                 </div>
- 
+
                 <p id="auth-message" class="hidden text-sm rounded-lg border p-3 mb-4" role="alert"></p>
- 
+
                 <!-- Вхід -->
                 <form id="login-form" class="space-y-4" role="tabpanel" aria-labelledby="tab-login" novalidate>
                     <div>
                         <label for="login-email" class="block text-sm font-medium text-text mb-2">Email</label>
-                        <input id="login-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" required class="field">
+                        <input id="login-email" name="email" type="email" inputmode="email" autocomplete="email"
+                            autocapitalize="none" spellcheck="false" placeholder="name@example.com" required
+                            class="field">
                     </div>
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <label for="login-password" class="block text-sm font-medium text-text m-0">Пароль</label>
-                            <button type="button" id="show-forgot" class="text-sm text-accent-text hover:underline bg-transparent border-0 p-0 cursor-pointer">Забули пароль?</button>
+                            <button type="button" id="show-forgot"
+                                class="text-sm text-accent-text hover:underline bg-transparent border-0 p-0 cursor-pointer">Забули
+                                пароль?</button>
                         </div>
-                        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Введіть пароль" required class="field">
+                        <input id="login-password" name="password" type="password" autocomplete="current-password"
+                            placeholder="Введіть пароль" required class="field">
                     </div>
                     <button class="button button--primary w-full py-2.5" type="submit">
                         Увійти до акаунту <i class="bi bi-box-arrow-in-right ml-1" aria-hidden="true"></i>
                     </button>
                 </form>
- 
+
                 <!-- Реєстрація -->
-                <form id="register-form" class="space-y-4 hidden" role="tabpanel" aria-labelledby="tab-register" novalidate>
+                <form id="register-form" class="space-y-4 hidden" role="tabpanel" aria-labelledby="tab-register"
+                    novalidate>
                     <div>
-                        <label for="reg-name" class="block text-sm font-medium text-text mb-2">Ім’я та прізвище *</label>
-                        <input id="reg-name" name="full_name" autocomplete="name" placeholder="Ваше ім’я" required minlength="2" maxlength="100" class="field">
+                        <label for="reg-name" class="block text-sm font-medium text-text mb-2">Ім’я та прізвище
+                            *</label>
+                        <input id="reg-name" name="full_name" autocomplete="name" placeholder="Ваше ім’я" required
+                            minlength="2" maxlength="100" class="field">
                     </div>
                     <div>
                         <label for="reg-phone" class="block text-sm font-medium text-text mb-2">Телефон *</label>
-                        <input id="reg-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required class="field">
-                        <small class="block mt-1 text-xs text-text-muted">За цим номером знайдемо ваші квитанції ремонту</small>
+                        <input id="reg-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                            placeholder="+380 __ ___ __ __" required class="field">
+                        <small class="block mt-1 text-xs text-text-muted">За цим номером знайдемо ваші квитанції
+                            ремонту</small>
                     </div>
                     <div>
                         <label for="reg-email" class="block text-sm font-medium text-text mb-2">Email *</label>
-                        <input id="reg-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" required class="field">
+                        <input id="reg-email" name="email" type="email" inputmode="email" autocomplete="email"
+                            autocapitalize="none" spellcheck="false" placeholder="name@example.com" required
+                            class="field">
                     </div>
                     <div>
                         <label for="reg-password" class="block text-sm font-medium text-text mb-2">Пароль *</label>
-                        <input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder="Щонайменше 8 символів" required minlength="8" class="field">
+                        <input id="reg-password" name="password" type="password" autocomplete="new-password"
+                            placeholder="Щонайменше 8 символів" required minlength="8" class="field">
                     </div>
                     <label class="flex items-start gap-2 cursor-pointer text-sm text-text-muted">
                         <input type="checkbox" id="reg-consent" required class="mt-0.5 w-4 h-4 accent-accent rounded">
@@ -112,32 +133,40 @@
                         Створити акаунт <i class="bi bi-person-plus ml-1" aria-hidden="true"></i>
                     </button>
                 </form>
- 
+
                 <!-- Забули пароль -->
                 <form id="forgot-form" class="space-y-4 hidden" novalidate>
-                    <p class="text-sm text-text-muted m-0">Вкажіть email акаунту: надішлемо посилання для встановлення нового пароля.</p>
+                    <p class="text-sm text-text-muted m-0">Вкажіть email акаунту: надішлемо посилання для встановлення
+                        нового пароля.</p>
                     <div>
                         <label for="forgot-email" class="block text-sm font-medium text-text mb-2">Email</label>
-                        <input id="forgot-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" required class="field">
+                        <input id="forgot-email" name="email" type="email" inputmode="email" autocomplete="email"
+                            autocapitalize="none" spellcheck="false" placeholder="name@example.com" required
+                            class="field">
                     </div>
                     <button class="button button--primary w-full py-2.5" type="submit">Надіслати посилання</button>
-                    <button type="button" id="back-to-login" class="button button--secondary w-full py-2.5">Повернутися до входу</button>
+                    <button type="button" id="back-to-login" class="button button--secondary w-full py-2.5">Повернутися
+                        до входу</button>
                 </form>
- 
+
                 <!-- Новий пароль (після переходу з листа) -->
                 <form id="reset-form" class="space-y-4 hidden" novalidate>
                     <div>
-                        <label for="reset-password" class="block text-sm font-medium text-text mb-2">Новий пароль</label>
-                        <input id="reset-password" name="password" type="password" autocomplete="new-password" placeholder="Щонайменше 8 символів" required minlength="8" class="field">
+                        <label for="reset-password" class="block text-sm font-medium text-text mb-2">Новий
+                            пароль</label>
+                        <input id="reset-password" name="password" type="password" autocomplete="new-password"
+                            placeholder="Щонайменше 8 символів" required minlength="8" class="field">
                     </div>
                     <button class="button button--primary w-full py-2.5" type="submit">Зберегти пароль</button>
                 </form>
             </article>
- 
+
             <!-- Блок 1б: авторизований користувач — профіль -->
-            <article id="auth-user" class="hidden card-lift p-6 sm:p-8 rounded-2xl border border-border bg-surface flex flex-col h-full">
+            <article id="auth-user"
+                class="hidden card-lift p-6 sm:p-8 rounded-2xl border border-border bg-surface flex flex-col h-full">
                 <div class="flex items-center gap-3.5 mb-5">
-                    <div class="w-11 h-11 rounded-xl bg-accent-text/15 border border-border text-accent-text flex items-center justify-center text-xl">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-accent-text/15 border border-border text-accent-text flex items-center justify-center text-xl">
                         <i class="bi bi-person-check" aria-hidden="true"></i>
                     </div>
                     <div class="min-w-0">
@@ -148,27 +177,31 @@
                 <p id="profile-message" class="hidden text-sm rounded-lg border p-3 mb-4" role="status"></p>
                 <form id="profile-form" class="space-y-4 flex-1" novalidate>
                     <div>
-                        <label for="profile-name" class="block text-sm font-medium text-text mb-2">Ім’я та прізвище</label>
+                        <label for="profile-name" class="block text-sm font-medium text-text mb-2">Ім’я та
+                            прізвище</label>
                         <input id="profile-name" name="full_name" autocomplete="name" maxlength="100" class="field">
                     </div>
                     <div>
                         <label for="profile-phone" class="block text-sm font-medium text-text mb-2">Телефон</label>
-                        <input id="profile-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class="field">
+                        <input id="profile-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                            class="field">
                     </div>
                     <button class="button button--secondary w-full py-2.5" type="submit">Зберегти профіль</button>
                 </form>
-                <a id="admin-link" href="admin.html" class="hidden button button--primary w-full py-2.5 mt-3 no-underline flex items-center justify-center gap-2">
+                <a id="admin-link" href="admin.html"
+                    class="hidden button button--primary w-full py-2.5 mt-3 no-underline flex items-center justify-center gap-2">
                     <i class="bi bi-speedometer2" aria-hidden="true"></i> Адмін-панель
                 </a>
                 <button type="button" id="logout-btn" class="button button--secondary w-full py-2.5 mt-3">
                     <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Вийти з акаунту
                 </button>
             </article>
- 
+
             <!-- Блок 2: швидкий трекер (працює і без входу) -->
             <article class="card-lift p-6 sm:p-8 rounded-2xl border border-border bg-surface flex flex-col h-full">
                 <div class="flex items-center gap-3.5 mb-5">
-                    <div class="w-11 h-11 rounded-xl bg-success/15 border border-border text-success flex items-center justify-center text-xl">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-success/15 border border-border text-success flex items-center justify-center text-xl">
                         <i class="bi bi-receipt" aria-hidden="true"></i>
                     </div>
                     <div>
@@ -176,39 +209,53 @@
                         <p class="text-sm text-text-muted m-0">Перевірка без входу до кабінету</p>
                     </div>
                 </div>
- 
+
                 <form id="track-form" class="space-y-4" novalidate>
                     <div>
-                        <label for="track-number" class="block text-sm font-medium text-text mb-2">Номер квитанції *</label>
-                        <input id="track-number" name="receipt" type="text" placeholder="наприклад: MK-2026-DEMO1" required autocapitalize="characters" spellcheck="false" class="field">
+                        <label for="track-number" class="block text-sm font-medium text-text mb-2">Номер квитанції
+                            *</label>
+                        <input id="track-number" name="receipt" type="text" placeholder="наприклад: MK-2026-DEMO1"
+                            required autocapitalize="characters" spellcheck="false" class="field">
                         <small class="block mt-1 text-xs text-text-muted">Вказаний у паперовій квитанції</small>
                     </div>
                     <div>
-                        <label for="track-phone" class="block text-sm font-medium text-text mb-2">Номер телефону власника *</label>
-                        <input id="track-phone" name="phone" type="tel" inputmode="tel" placeholder="+380 __ ___ __ __" required class="field">
+                        <label for="track-phone" class="block text-sm font-medium text-text mb-2">Номер телефону
+                            власника *</label>
+                        <input id="track-phone" name="phone" type="tel" inputmode="tel" placeholder="+380 __ ___ __ __"
+                            required class="field">
                     </div>
-                    <button class="button button--secondary w-full py-2.5 text-success border-success/60 hover:border-success hover:text-success" type="submit">
+                    <button
+                        class="button button--secondary w-full py-2.5 text-success border-success/60 hover:border-success hover:text-success"
+                        type="submit">
                         Перевірити статус ремонту <i class="bi bi-search ml-1" aria-hidden="true"></i>
                     </button>
                 </form>
                 <div id="track-result" class="mt-5" aria-live="polite"></div>
             </article>
         </section>
- 
+
         <!-- Дані авторизованого користувача -->
-        <section id="user-data" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8" aria-label="Мої замовлення та ремонти">
+        <section id="user-data" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8"
+            aria-label="Мої замовлення та ремонти">
             <article class="p-6 rounded-2xl border border-border bg-surface" id="orders" aria-labelledby="orders-title">
-                <h2 class="text-h3 font-bold text-text mb-4 flex items-center gap-2" id="orders-title"><i class="bi bi-bag text-accent-text" aria-hidden="true"></i> Мої замовлення</h2>
-                <div id="my-orders" class="space-y-3"><p class="text-sm text-text-muted m-0">Завантаження…</p></div>
+                <h2 class="text-h3 font-bold text-text mb-4 flex items-center gap-2" id="orders-title"><i
+                        class="bi bi-bag text-accent-text" aria-hidden="true"></i> Мої замовлення</h2>
+                <div id="my-orders" class="space-y-3">
+                    <p class="text-sm text-text-muted m-0">Завантаження…</p>
+                </div>
             </article>
-            <article class="p-6 rounded-2xl border border-border bg-surface" id="repairs" aria-labelledby="repairs-title">
-                <h2 class="text-h3 font-bold text-text mb-4 flex items-center gap-2" id="repairs-title"><i class="bi bi-tools text-accent-text" aria-hidden="true"></i> Мої ремонти</h2>
-                <div id="my-repairs" class="space-y-3"><p class="text-sm text-text-muted m-0">Завантаження…</p></div>
+            <article class="p-6 rounded-2xl border border-border bg-surface" id="repairs"
+                aria-labelledby="repairs-title">
+                <h2 class="text-h3 font-bold text-text mb-4 flex items-center gap-2" id="repairs-title"><i
+                        class="bi bi-tools text-accent-text" aria-hidden="true"></i> Мої ремонти</h2>
+                <div id="my-repairs" class="space-y-3">
+                    <p class="text-sm text-text-muted m-0">Завантаження…</p>
+                </div>
             </article>
         </section>
     </main>
     <div id="site-footer"></div>
- 
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" defer></script>
     <script src="js/layout.js" defer></script>
     <script src="js/common.js" defer></script>
@@ -218,6 +265,5 @@
     <script src="js/account.js" defer></script>
     <script src="js/cart.js" defer></script>
 </body>
- 
+
 </html>
- 
