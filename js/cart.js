@@ -69,6 +69,12 @@
       price.className = 'm-0 text-sm font-bold text-accent-text';
       price.textContent = item.price.toLocaleString('uk-UA') + ' ₴';
       productInfo.append(name, price);
+      if (item.preorder) {
+        var preorderNote = document.createElement('p');
+        preorderNote.className = 'm-0 text-xs text-text-muted';
+        preorderNote.textContent = (window.MobiKORCatalog && window.MobiKORCatalog.preorderNote) || 'Під замовлення';
+        productInfo.appendChild(preorderNote);
+      }
 
       var controls = document.createElement('div');
       controls.className = 'flex items-center gap-1';
@@ -191,10 +197,12 @@
     if (!btn) return;
     var id = btn.getAttribute('data-id');
     var name = btn.getAttribute('data-name');
-    var price = parseFloat(btn.getAttribute('data-price')) || 0;
+       var price = parseFloat(btn.getAttribute('data-price')) || 0;
+    var preorder = btn.getAttribute('data-preorder') === '1';
+    // id = «товар» або «товар:колір», тож кожен колір — окремий рядок кошика
     var existing = cart.find(function (item) { return String(item.id) === id; });
     if (existing) existing.quantity += 1;
-    else cart.push({ id: id, name: name, price: price, quantity: 1 });
+    else cart.push({ id: id, name: name, price: price, quantity: 1, preorder: preorder });
     saveCart();
     updateCartUI();
     openCart();
@@ -209,12 +217,24 @@
       .then(function (products) {
         var byId = {};
         products.forEach(function (p) { byId[p.id] = p; });
+        var allowPreorder = window.MobiKORCatalog.allowPreorder;
         cart = cart.filter(function (item) {
-          var p = byId[String(item.id)];
-          if (!p || !p.inStock) return false;
+          var parts = String(item.id).split(':');
+          var p = byId[parts[0]];
+          if (!p) return false;                           // товар знято з продажу
           item.price = p.price;
+          if (parts.length === 2) {
+            var v = p.variants.find(function (x) { return x.id === parts[1]; });
+            if (!v) return false;                         // колір прибрали
+            if (!v.inStock && !allowPreorder) return false;
+            item.name = p.name + ' — ' + v.name;
+            item.preorder = !v.inStock;                   // колір закінчився → під замовлення
+            return true;
+          }
+          if (p.variants.length) return false;            // старий рядок без кольору
           item.name = p.name;
-          return true;
+          item.preorder = false;
+          return p.inStock;
         });
         saveCart();
         updateCartUI();

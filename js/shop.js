@@ -219,13 +219,19 @@
     var badge = p.badge
       ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md ' + badgeClass + ' text-sm font-bold uppercase">' + esc(p.badge) + '</span>'
       : '';
+       var hasColors = p.variants.length > 0;
     var stockLine = p.inStock
       ? '<p class="text-sm text-success font-medium mb-2">● В наявності</p>'
-      : '<p class="text-sm text-text-muted font-medium mb-2">○ Очікується постачання</p>';
+      : (hasColors && catalog.allowPreorder
+        ? '<p class="text-sm text-text-muted font-medium mb-2">○ Під замовлення</p>'
+        : '<p class="text-sm text-text-muted font-medium mb-2">○ Очікується постачання</p>');
     var oldPrice = p.oldPrice
       ? '<span class="text-sm text-text-muted line-through">' + esc(catalog.formatPrice(p.oldPrice)) + '</span>'
-      : '';
-    var action = p.inStock
+      : ''; 
+        // Товар із кольорами: колір обирається на сторінці товару
+    var action = hasColors
+      ? '<a href="' + esc(p.url) + '" class="button button--primary w-full text-sm py-2 no-underline"><i class="bi bi-palette" aria-hidden="true"></i> Обрати колір</a>'
+      : p.inStock
       ? '<button type="button" class="btn-add-to-cart button button--primary w-full text-sm py-2" data-id="' + esc(p.id) +
         '" data-name="' + esc(p.name) + '" data-price="' + esc(p.price) + '"><i class="bi bi-cart-plus" aria-hidden="true"></i> В кошик</button>'
       : '<a href="index.html#contacts" class="button button--secondary w-full text-sm py-2 no-underline"><i class="bi bi-bell" aria-hidden="true"></i> Повідомити про надходження</a>';
@@ -237,6 +243,7 @@
         '<a href="' + esc(p.url) + '" class="relative aspect-square rounded-xl bg-surface-raised flex items-center justify-center text-5xl text-accent-text mb-3 overflow-hidden" tabindex="-1" aria-hidden="true">' + media + badge + '</a>' +
         '<span class="text-sm font-semibold text-text-muted">' + esc(p.brand) + '</span>' +
         '<h3 class="text-h3 font-semibold text-text mt-1 mb-1.5 leading-snug"><a href="' + esc(p.url) + '" class="text-text hover:text-accent-text no-underline transition-colors">' + esc(p.name) + '</a></h3>' +
+        catalog.swatchesHtml(p.variants) +
         stockLine +
       '</div>' +
       '<div class="pt-3 border-t border-border/60">' +

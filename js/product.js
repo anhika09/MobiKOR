@@ -27,6 +27,105 @@
     retryBtn.hidden = !opts.retry;
   }
  
+    var selectedVariant = null;
+
+  function swatchStyle(v) {
+    // Закреслення для кольору, якого немає в наявності
+    var strike = v.inStock ? '' :
+      'linear-gradient(to top right, transparent calc(50% - 1px), #8a8f98 calc(50% - 1px), #8a8f98 calc(50% + 1px), transparent calc(50% + 1px)), ';
+    return 'background:' + strike + v.hex;
+  }
+
+  function renderSwatches(p) {
+    var esc = catalog.esc;
+    $('product-swatches').innerHTML = p.variants.map(function (v) {
+      var selected = selectedVariant && selectedVariant.id === v.id;
+      return '<button type="button" role="radio" aria-checked="' + selected + '" data-variant="' + esc(v.id) + '"' +
+        ' aria-label="' + esc(v.name + (v.inStock ? '' : ', немає в наявності')) + '" title="' + esc(v.name + (v.inStock ? '' : ' — немає в наявності')) + '"' +
+        ' class="w-10 h-10 rounded-full border-2 transition ' +
+        (selected ? 'border-accent-text ring-2 ring-accent/40' : 'border-border hover:border-accent-text') +
+        (v.inStock ? '' : ' opacity-70') + '" style="' + swatchStyle(v) + '"></button>';
+    }).join('');
+    $('product-color-name').textContent = selectedVariant
+      ? selectedVariant.name + (selectedVariant.inStock ? '' : ' (немає в наявності)')
+      : 'оберіть';
+  }
+
+  function renderBuy(p) {
+    var esc = catalog.esc;
+    var stock = $('product-stock');
+    var note = $('product-buy-note');
+    var hasColors = p.variants.length > 0;
+    var inStock = hasColors ? (selectedVariant ? selectedVariant.inStock : p.inStock) : p.inStock;
+    var preorder = hasColors && selectedVariant && !selectedVariant.inStock && catalog.allowPreorder;
+
+    stock.textContent = inStock ? '● В наявності'
+      : (hasColors && catalog.allowPreorder ? '○ Немає в наявності — можна замовити'
+        : (hasColors && selectedVariant ? '○ Цього кольору зараз немає' : '○ Очікується постачання'));
+    stock.className = 'text-sm font-medium mb-5 ' + (inStock ? 'text-success' : 'text-text-muted');
+    note.classList.toggle('hidden', !preorder);
+    note.textContent = preorder ? catalog.preorderNote + '. Ціна та сама, оплата після надходження.' : '';
+
+    var notify = '<a href="index.html#contacts" class="button button--secondary w-full py-3 text-base no-underline"><i class="bi bi-bell" aria-hidden="true"></i> Повідомити про надходження</a>';
+
+    if (hasColors && !selectedVariant) {
+      $('product-buy').innerHTML = '<button type="button" class="button button--primary w-full py-3 text-base" disabled aria-disabled="true">' +
+        '<i class="bi bi-palette" aria-hidden="true"></i> Оберіть колір</button>';
+      return;
+    }
+    if (hasColors && !selectedVariant.inStock && !catalog.allowPreorder) {
+      $('product-buy').innerHTML = notify;
+      return;
+    }
+    if (!hasColors && !p.inStock) {
+      $('product-buy').innerHTML = notify;
+      return;
+    }
+
+    var id = hasColors ? p.id + ':' + selectedVariant.id : p.id;
+    var name = hasColors ? p.name + ' — ' + selectedVariant.name : p.name;
+    // Та сама кнопка, що й на картці: cart.js ловить її делегуванням
+    $('product-buy').innerHTML = '<button type="button" class="btn-add-to-cart button button--primary w-full py-3 text-base" data-id="' + esc(id) +
+      '" data-name="' + esc(name) + '" data-price="' + esc(p.price) + '"' + (preorder ? ' data-preorder="1"' : '') + '>' +
+      '<i class="bi bi-cart-plus" aria-hidden="true"></i> ' + (preorder ? 'Замовити під замовлення' : 'Додати в кошик') + '</button>';
+  }
+
+  function selectVariant(p, variantId, updateUrl) {
+    var v = p.variants.find(function (x) { return x.id === String(variantId); });
+    if (!v) return;
+    selectedVariant = v;
+    renderSwatches(p);
+    renderBuy(p);
+    if (updateUrl && window.history && window.history.replaceState) {
+      var url = new URL(window.location.href);
+      url.searchParams.set('color', v.id);
+      window.history.replaceState(null, '', url);
+    }
+  }
+
+  function initColors(p) {
+    if (!p.variants.length) return;
+    $('product-colors').classList.remove('hidden');
+    var fromUrl = new URLSearchParams(window.location.search).get('color');
+    if (fromUrl && p.variants.some(function (v) { return v.id === fromUrl; })) selectedVariant = p.variants.find(function (v) { return v.id === fromUrl; });
+    else if (p.variants.length === 1) selectedVariant = p.variants[0];
+    renderSwatches(p);
+    $('product-swatches').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-variant]');
+      if (btn) selectVariant(p, btn.getAttribute('data-variant'), true);
+    });
+    // Стрілки клавіатури всередині групи кольорів
+    $('product-swatches').addEventListener('keydown', function (e) {
+      if (['ArrowRight', 'ArrowLeft'].indexOf(e.key) === -1) return;
+      e.preventDefault();
+      var i = selectedVariant ? p.variants.indexOf(selectedVariant) : -1;
+      var next = p.variants[(i + (e.key === 'ArrowRight' ? 1 : -1) + p.variants.length) % p.variants.length];
+      selectVariant(p, next.id, true);
+      var el = $('product-swatches').querySelector('[data-variant="' + next.id + '"]');
+      if (el) el.focus();
+    });
+  }
+
   function setMeta(p) {
     document.title = p.name + ' — MobiKOR';
     var meta = document.querySelector('meta[name="description"]');
@@ -39,10 +138,6 @@
     $('product-brand').textContent = p.brand;
     $('product-name').textContent = p.name;
  
-    var stock = $('product-stock');
-    stock.textContent = p.inStock ? '● В наявності' : '○ Очікується постачання';
-    stock.className = 'text-sm font-medium mb-5 ' + (p.inStock ? 'text-success' : 'text-text-muted');
- 
     $('product-price').textContent = catalog.formatPrice(p.price);
     $('product-old-price').textContent = p.oldPrice ? catalog.formatPrice(p.oldPrice) : '';
  
@@ -54,11 +149,8 @@
     }
  
     // Та сама кнопка, що й на картці: cart.js ловить її делегуванням
-    $('product-buy').innerHTML = p.inStock
-      ? '<button type="button" class="btn-add-to-cart button button--primary w-full py-3 text-base" data-id="' + esc(p.id) +
-        '" data-name="' + esc(p.name) + '" data-price="' + esc(p.price) + '"><i class="bi bi-cart-plus" aria-hidden="true"></i> Додати в кошик</button>'
-      : '<a href="index.html#contacts" class="button button--secondary w-full py-3 text-base no-underline"><i class="bi bi-bell" aria-hidden="true"></i> Повідомити про надходження</a>';
- 
+        initColors(p);
+    renderBuy(p);
     if (p.description) $('product-description').textContent = p.description;
     else $('product-desc-block').classList.add('hidden');
  

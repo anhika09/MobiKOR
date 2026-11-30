@@ -138,15 +138,18 @@
     var media = p.image
       ? '<img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy" class="w-full h-full object-contain p-3 transition-transform duration-300 hover:scale-105">'
       : '<i class="bi ' + esc(p.icon) + '" aria-hidden="true"></i>';
-    var stockLine = p.inStock
+       var stockLine = p.inStock
       ? '<p class="text-sm text-success mb-2">● В наявності</p>'
-      : '<p class="text-sm text-text-muted mb-2">○ Очікується постачання</p>';
+      : (p.variants.length && catalog.allowPreorder
+        ? '<p class="text-sm text-text-muted mb-2">○ Під замовлення</p>'
+        : '<p class="text-sm text-text-muted mb-2">○ Очікується постачання</p>');
     return '<div class="swiper-slide h-auto">' +
       '<article class="card-lift p-5 sm:p-6 rounded-card bg-surface border border-border flex flex-col justify-between h-full min-h-[380px] w-full">' +
         '<div>' +
           '<a href="' + esc(p.url) + '" class="product-media aspect-square rounded-xl bg-surface-raised flex items-center justify-center text-5xl text-accent-text mb-3.5 overflow-hidden" tabindex="-1" aria-hidden="true">' + media + '</a>' +
           '<span class="text-sm font-semibold text-text-muted">' + esc(p.brand) + '</span>' +
           '<h3 class="text-h3 font-semibold text-text mt-1 mb-1 leading-snug"><a href="' + esc(p.url) + '" class="text-text hover:text-accent-text no-underline transition-colors">' + esc(p.name) + '</a></h3>' +
+          catalog.swatchesHtml(p.variants, 'sm') +
           stockLine +
         '</div>' +
         '<div>' +
