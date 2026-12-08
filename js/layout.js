@@ -61,7 +61,7 @@
             <div>
               <h3 class="mb-3 text-xl font-bold text-text" id="footer-brand">MobiKOR</h3>
               <p class="mb-2 text-sm text-text-muted">Сервісний центр та магазин оригінальної техніки</p>
-              <address class="mb-3 not-italic text-sm text-text-muted">Калинівка, Вінницька обл., вул. Незалежності, 49, автовокзал</address>
+              <address class="mb-3 not-italic text-sm text-text-muted">с. Вишнівка, обл. Ягідна, вул. Малинова 67, автовокзал</address>
               <a href="https://www.google.com/maps/place/%D0%9C%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD+MobiKOR+%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82+%D1%82%D0%B0+%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6+%D0%BC%D0%BE%D0%B1%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%85+%D1%82%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%D1%96%D0%B2+%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D1%96%D0%B2%D0%BA%D0%B0+%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82+%D0%BA%D0%BE%D0%BC%D0%BF%D1%8E%D1%82%D0%B5%D1%80%D1%96%D0%B2/@49.4517449,28.5219571,17z/data=!3m1!4b1!4m6!3m5!1s0x472d1562dd1456b5:0x5cbb80b00bb0fbf2!8m2!3d49.4517449!4d28.524532!16s%2Fg%2F11gjxcx8g0?hl=uk-UA&amp;entry=ttu&amp;g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm text-link hover:underline">
                 Переглянути на Google Maps <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
               </a>
@@ -77,11 +77,11 @@
             </div>
             <div>
               <h3 class="mb-4 text-sm font-bold uppercase tracking-widest text-text-muted">Контакти</h3>
-              <p class="mb-3"><a href="tel:+380983964147" class="text-sm font-medium">+38 (098) 396-41-47</a></p>
+              <p class="mb-3"><a href="tel:+380123456789" class="text-sm font-medium">+38 (000) 111-22-33</a></p>
               <ul class="m-0 list-none space-y-2 p-0 text-sm">
-                <li><a href="https://www.instagram.com/mobikor.ua?cplk=ODJndXF0dzQ3ZXZu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1">Instagram <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
-                <li><a href="https://www.tiktok.com/@mobikor?_r=1&amp;_t=ZS-9AdCAi2yNQg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1">TikTok <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
-                <li><a href="https://www.facebook.com/share/1DXXqAekvH/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1">Facebook <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1">Instagram <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1">TikTok <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1">Facebook <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></li>
               </ul>
             </div>
             <div>

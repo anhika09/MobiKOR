@@ -81,6 +81,12 @@
   box-sizing: border-box;
 }
 
+/* Не даємо AOS-анімаціям (fade-left/right) розширювати сторінку на мобільних */
+html,
+body {
+  overflow-x: clip;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);

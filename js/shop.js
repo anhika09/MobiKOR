@@ -284,11 +284,13 @@
         esc(catalog.formatPrice(p.oldPrice)) +
         "</span>"
       : "";
-    // Товар із кольорами: колір обирається на сторінці товару
+    // Товар із кольорами: кнопка веде на сторінку товару, де обирається колір
     var action = hasColors
       ? '<a href="' +
         esc(p.url) +
-        '" class="button button--primary w-full text-sm py-2 no-underline"><i class="bi bi-palette" aria-hidden="true"></i> Обрати колір</a>'
+        '" class="button button--primary w-full text-sm py-2 no-underline" aria-label="Переглянути ' +
+        esc(p.name) +
+        ' та обрати колір">Переглянути <i class="bi bi-arrow-right" aria-hidden="true"></i></a>'
       : p.inStock
         ? '<button type="button" class="btn-add-to-cart button button--primary w-full text-sm py-2" data-id="' +
           esc(p.id) +

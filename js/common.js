@@ -489,6 +489,13 @@
 (function () {
   function initAOS() {
     if (typeof AOS === "undefined") return;
+    // На мобільних fade-left/right виштовхують елементи за край екрана → хедер «їде».
+    // Замінюємо їх на fade-up, який не створює горизонтального переповнення.
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      document.querySelectorAll('[data-aos="fade-left"], [data-aos="fade-right"]').forEach(function (el) {
+        el.setAttribute("data-aos", "fade-up");
+      });
+    }
     var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     AOS.init({
       duration: 650,
